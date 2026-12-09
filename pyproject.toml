@@ -5,6 +5,7 @@ description = "Specialty classification, LLM extraction and retrieval Q&A over d
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "google-genai>=3.8.0",
     "kagglehub>=1.0.3",
     "matplotlib>=3.11.2",
     "mlflow>=3.18.1",
@@ -12,6 +13,8 @@ dependencies = [
     "pyarrow>=26.0.1",
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
+    "pyyaml>=6.0.4",
+    "rapidfuzz>=3.14.7",
     "scikit-learn>=1.10.0",
     "torch>=2.15.0",
     "transformers>=5.27.0",

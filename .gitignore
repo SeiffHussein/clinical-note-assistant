@@ -4,6 +4,8 @@
 # Data and model artifacts (recreated by `make data` / training)
 data/raw/
 data/processed/
+data/cache/
+data/labels/to_label/
 models/
 mlruns/
 mlartifacts/

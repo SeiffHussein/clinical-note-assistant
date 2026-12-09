@@ -5,7 +5,7 @@
 | 0 Setup | done | lint clean, 4/4 tests pass |
 | 1 Data | done | 2,327 unique notes; clean set 13 classes / 1,653 notes; 11 tests pass |
 | 2 Classic ML | done | Clean macro-F1: TF-IDF 0.884, DistilBERT 0.858; all-labels 0.620 / 0.545 |
-| 3 LLM extraction + eval | not started | |
+| 3 LLM extraction + eval | in progress | code + label kit done (34 tests); waiting for Gemini key and gold labels |
 | 4 Retrieval Q&A | not started | |
 | 5 API + Docker + UI | not started | |
 | 6 Model card + README | not started | |
@@ -105,6 +105,38 @@
   - 3 seeds for DistilBERT.
   - Maybe Bio_ClinicalBERT.
 - **Next:** Phase 3, LLM extraction with Gemini plus your hand labels. You'll need a Gemini API key in `.env`.
+
+## Phase 3: LLM extraction + evaluation, part 1 (2026-12-10)
+- **Built:**
+  - `cna.llm`:
+    - the `LLMClient` Protocol
+    - `GeminiClient` (google-genai 3.x, temperature 0, JSON-schema output, backoff on 429/5xx)
+    - `FakeLLM`
+    - `CachedLLM` (a disk cache keyed on model, system prompt, prompt and schema)
+    - `get_llm()` factory
+  - `cna.extract`:
+    - Pydantic schema: diagnoses, medications, procedures and follow-up, each with a verbatim `evidence` quote
+    - prompt v1 (mirrors the guidelines; the note is delimited as data)
+    - extractor: validate, then retry once with the error
+    - grounding check: fuzzy match of each quote against the note
+    - gold-label tools
+    - evaluation: lenient and strict matching, attribute agreement, grounding, ungrounded false positives, schema failures, MLflow
+  - Labelling kit:
+    - `make label-set` picked 50 notes: ≥ 3 per specialty, 150–700 words, 10 dev and 40 test.
+    - YAML templates in `data/labels/gold/`, with readable note text in `data/labels/to_label/` (git-ignored).
+    - `data/labels/GUIDELINES.md` and `make validate-labels`.
+- **Verified:** `make test` shows 34 passed (the live test is deselected), `make lint` is clean, and `make validate-labels` shows 0 of 10 dev and 0 of 40 test labelled.
+- **Decisions:**
+  - **The interface is one method: `generate(prompt, system, json_schema)`.** Pydantic validation happens in our code, not the provider's, so every provider is held to the same contract.
+  - **Every item carries an evidence quote plus a code-side grounding check**, which measures hallucination without needing labels. `grounded` is hidden from the LLM's schema with `SkipJsonSchema`.
+  - **The prompt and the guidelines contain the same rules.** Otherwise disagreements about definitions would count as model errors.
+  - **Lenient and strict matching are both reported**, so the matching choice is visible. Lenient uses fuzzy token-set matching plus an abbreviation map.
+  - **Raw LLM outputs (which contain quotes) go to git-ignored `data/processed/`. Only metrics go to `reports/`.**
+  - **The cache makes evaluation reruns free and reproducible**, and keeps us under free-tier rate limits.
+- **Remaining:**
+  1. Add `GEMINI_API_KEY` to `.env`, then run `make test-live` and `make extract NOTE_ID=69`. Confirm the model name (`gemini-2.5-flash` by default).
+  2. Label the 10 dev notes, then `make eval-extraction SPLIT=dev` and iterate on the prompt (dev only).
+  3. Label the 40 test notes, then `make eval-extraction SPLIT=test` once with the final prompt.
 
 <!-- After each phase add a section:
 ## Phase N: <name> (YYYY-MM-DD)

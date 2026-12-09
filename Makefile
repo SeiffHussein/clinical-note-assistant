@@ -1,7 +1,9 @@
 # One place for every command. Targets are added phase by phase (see PLAN.md).
-.PHONY: install lint format test data baseline train-transformer compare-labels analyze mlflow-ui
+.PHONY: install lint format test test-live data baseline train-transformer compare-labels \
+	analyze mlflow-ui label-set validate-labels extract eval-extraction
 
 LABELS ?= clean
+SPLIT ?= dev
 export MLFLOW_DISABLE_AGENT_HINT = 1
 
 install:  ## Install / update dependencies from uv.lock
@@ -26,6 +28,18 @@ analyze:  ## Error analysis for the clean-label models
 mlflow-ui:  ## Browse experiment runs at http://127.0.0.1:5000
 	uv run mlflow ui --backend-store-uri sqlite:///mlflow.db
 
+label-set:  ## Pick 50 notes and create gold label templates (never overwrites labels)
+	uv run python scripts/make_label_set.py
+
+validate-labels:  ## Check gold label files and show labelling progress
+	uv run python scripts/validate_labels.py
+
+extract:  ## LLM extraction for one note: make extract NOTE_ID=69
+	uv run python -m cna.extract.extractor --note-id $(NOTE_ID)
+
+eval-extraction:  ## Score extraction vs gold labels (SPLIT=dev|test)
+	uv run python -m cna.extract.evaluate --split $(SPLIT)
+
 lint:  ## Lint and check formatting
 	uv run ruff check .
 	uv run ruff format --check .
@@ -36,3 +50,6 @@ format:  ## Auto-fix lint issues and format code
 
 test:  ## Run tests (no network)
 	uv run pytest
+
+test-live:  ## Run tests that call the real LLM API (needs GEMINI_API_KEY)
+	uv run pytest -m live

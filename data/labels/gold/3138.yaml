@@ -1,0 +1,21 @@
+# Note 3138: read data/labels/to_label/3138.txt
+# Rules: data/labels/GUIDELINES.md. Set status: done when finished.
+# Leave a list as [] if the note has none. Delete the example comments if you like.
+note_id: 3138
+split: test
+status: todo
+diagnoses: []
+#  - name: hypertension
+#    status: current        # current | history | suspected
+medications: []
+#  - name: lisinopril
+#    dose: 10 mg            # or null
+#    route: oral            # or null
+#    frequency: daily       # or null
+procedures: []
+#  - name: colonoscopy
+#    status: performed      # performed | planned | history
+follow_up: []
+#  - instruction: return to clinic
+#    timeframe: 2 weeks     # or null
+comments: null
