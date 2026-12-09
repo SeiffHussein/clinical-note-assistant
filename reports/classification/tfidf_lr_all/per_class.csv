@@ -1,0 +1,41 @@
+,precision,recall,f1,support
+Cardiovascular / Pulmonary,0.909,0.612,0.732,49
+Orthopedic,0.87,0.606,0.714,33
+General Medicine,0.426,0.742,0.541,31
+Gastroenterology,0.95,0.704,0.809,27
+Neurology,0.739,0.739,0.739,23
+Obstetrics / Gynecology,1.0,0.857,0.923,21
+Urology,0.706,0.6,0.649,20
+Neurosurgery,0.769,0.714,0.741,14
+ENT - Otolaryngology,0.846,0.917,0.88,12
+Ophthalmology,1.0,0.75,0.857,12
+Hematology - Oncology,0.75,0.5,0.6,12
+Nephrology,0.625,0.455,0.526,11
+Pediatrics - Neonatal,0.556,0.556,0.556,9
+Psychiatry / Psychology,0.615,1.0,0.762,8
+Pain Management,0.5,0.625,0.556,8
+Surgery,0.238,0.714,0.357,7
+Podiatry,0.636,1.0,0.778,7
+Dentistry,1.0,1.0,1.0,4
+Cosmetic / Plastic Surgery,0.75,0.75,0.75,4
+Dermatology,1.0,0.75,0.857,4
+Sleep Medicine,0.5,0.667,0.571,3
+Bariatrics,0.667,0.667,0.667,3
+Endocrinology,1.0,0.667,0.8,3
+Physical Medicine - Rehab,1.0,1.0,1.0,3
+SOAP / Chart / Progress Notes,0.0,0.0,0.0,2
+Rheumatology,1.0,0.5,0.667,2
+Emergency Room Reports,0.0,0.0,0.0,2
+Radiology,0.333,0.5,0.4,2
+Chiropractic,1.0,0.5,0.667,2
+Diets and Nutritions,1.0,1.0,1.0,2
+Discharge Summary,0.333,0.5,0.4,2
+Speech - Language,1.0,1.0,1.0,1
+Allergy / Immunology,0.0,0.0,0.0,1
+Office Notes,0.5,1.0,0.667,1
+Autopsy,1.0,1.0,1.0,1
+Lab Medicine - Pathology,1.0,1.0,1.0,1
+IME-QME-Work Comp etc.,0.0,0.0,0.0,1
+Hospice - Palliative Care,0.0,0.0,0.0,1
+Consult - History and Phy.,0.0,0.0,0.0,1
+Letters,0.0,0.0,0.0,0

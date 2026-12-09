@@ -1,0 +1,14 @@
+,precision,recall,f1,support
+Cardiovascular / Pulmonary,0.939,0.939,0.939,49
+Orthopedic,0.969,0.939,0.954,33
+General Medicine,0.652,1.0,0.789,30
+Gastroenterology,0.958,0.852,0.902,27
+Neurology,0.9,0.9,0.9,20
+Obstetrics / Gynecology,1.0,0.95,0.974,20
+Urology,0.833,0.833,0.833,18
+ENT - Otolaryngology,1.0,0.909,0.952,11
+Ophthalmology,1.0,1.0,1.0,10
+Nephrology,1.0,0.444,0.615,9
+Hematology - Oncology,1.0,0.75,0.857,8
+Pain Management,1.0,0.625,0.769,8
+Psychiatry / Psychology,1.0,1.0,1.0,8

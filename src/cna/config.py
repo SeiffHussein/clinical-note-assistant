@@ -60,6 +60,15 @@ class Settings(BaseSettings):
     def logs_dir(self) -> Path:
         return self.project_root / "logs"
 
+    # MLflow: run metadata in a local SQLite file, artifacts (plots, models) under mlruns/
+    @property
+    def mlflow_tracking_uri(self) -> str:
+        return f"sqlite:///{self.project_root / 'mlflow.db'}"
+
+    @property
+    def mlflow_artifacts_uri(self) -> str:
+        return (self.project_root / "mlruns").as_uri()
+
 
 @lru_cache
 def get_settings() -> Settings:

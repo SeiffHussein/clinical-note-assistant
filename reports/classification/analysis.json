@@ -1,0 +1,399 @@
+{
+  "near_duplicates": {
+    "threshold": 0.9,
+    "test_notes_with_near_dup_in_train": 3,
+    "share": 0.012,
+    "max_sim_quartiles": [
+      0.257,
+      0.33,
+      0.433
+    ],
+    "tfidf_lr_accuracy": {
+      "n_yes": 3,
+      "acc_yes": 1.0,
+      "n_no": 248,
+      "acc_no": 0.895
+    },
+    "distilbert_accuracy": {
+      "n_yes": 3,
+      "acc_yes": 1.0,
+      "n_no": 248,
+      "acc_no": 0.847
+    }
+  },
+  "truncation": {
+    "max_length": 512,
+    "test_share_truncated": 0.602,
+    "median_tokens": 628,
+    "tfidf_lr_accuracy": {
+      "n_yes": 151,
+      "acc_yes": 0.881,
+      "n_no": 100,
+      "acc_no": 0.92
+    },
+    "distilbert_accuracy": {
+      "n_yes": 151,
+      "acc_yes": 0.821,
+      "n_no": 100,
+      "acc_no": 0.89
+    }
+  },
+  "top_confusions": {
+    "tfidf_lr": [
+      [
+        "Gastroenterology",
+        "General Medicine",
+        4
+      ],
+      [
+        "Cardiovascular / Pulmonary",
+        "General Medicine",
+        3
+      ],
+      [
+        "Urology",
+        "General Medicine",
+        2
+      ],
+      [
+        "Nephrology",
+        "Urology",
+        2
+      ],
+      [
+        "Orthopedic",
+        "General Medicine",
+        2
+      ],
+      [
+        "Nephrology",
+        "General Medicine",
+        2
+      ],
+      [
+        "Urology",
+        "Neurology",
+        1
+      ],
+      [
+        "Hematology - Oncology",
+        "Gastroenterology",
+        1
+      ]
+    ],
+    "distilbert": [
+      [
+        "General Medicine",
+        "Cardiovascular / Pulmonary",
+        4
+      ],
+      [
+        "General Medicine",
+        "Orthopedic",
+        3
+      ],
+      [
+        "Gastroenterology",
+        "General Medicine",
+        3
+      ],
+      [
+        "Orthopedic",
+        "General Medicine",
+        2
+      ],
+      [
+        "Cardiovascular / Pulmonary",
+        "General Medicine",
+        2
+      ],
+      [
+        "Neurology",
+        "Urology",
+        2
+      ],
+      [
+        "General Medicine",
+        "ENT - Otolaryngology",
+        2
+      ],
+      [
+        "Urology",
+        "Obstetrics / Gynecology",
+        1
+      ]
+    ]
+  },
+  "agreement": {
+    "both_right": 198,
+    "only_tfidf_right": 27,
+    "only_distilbert_right": 15,
+    "both_wrong": 11
+  },
+  "top_tfidf_features": {
+    "Cardiovascular / Pulmonary": [
+      "chest",
+      "heart",
+      "atrial",
+      "artery",
+      "pulmonary",
+      "ventricular",
+      "lobe",
+      "coronary"
+    ],
+    "ENT - Otolaryngology": [
+      "ear",
+      "nasal",
+      "the nasal",
+      "middle ear",
+      "tonsils",
+      "nasopharynx",
+      "adenoid",
+      "the ear"
+    ],
+    "Gastroenterology": [
+      "colonoscopy",
+      "esophagus",
+      "colon",
+      "stomach",
+      "the stomach",
+      "cecum",
+      "bowel",
+      "abdominal"
+    ],
+    "General Medicine": [
+      "negative",
+      "clear",
+      "temperature",
+      "nausea",
+      "pain",
+      "emergency",
+      "she",
+      "throat"
+    ],
+    "Hematology - Oncology": [
+      "biopsy",
+      "cell",
+      "lymphoma",
+      "cancer",
+      "node",
+      "carcinoma",
+      "lymph node",
+      "cell lymphoma"
+    ],
+    "Nephrology": [
+      "renal",
+      "kidney",
+      "stone",
+      "stage",
+      "fistula",
+      "creatinine",
+      "the kidney",
+      "right renal"
+    ],
+    "Neurology": [
+      "brain",
+      "gait",
+      "mri",
+      "reflexes",
+      "motor",
+      "the brain",
+      "seizure",
+      "headache"
+    ],
+    "Obstetrics / Gynecology": [
+      "uterus",
+      "vaginal",
+      "cervix",
+      "fetal",
+      "pelvic",
+      "delivery",
+      "the uterus",
+      "the cervix"
+    ],
+    "Ophthalmology": [
+      "eye",
+      "right eye",
+      "lens",
+      "your",
+      "chamber",
+      "anterior chamber",
+      "lid",
+      "intraocular"
+    ],
+    "Orthopedic": [
+      "knee",
+      "fracture",
+      "joint",
+      "tourniquet",
+      "tendon",
+      "leg",
+      "extremity",
+      "lateral"
+    ],
+    "Pain Management": [
+      "needle",
+      "needle was",
+      "the needle",
+      "injected",
+      "gauge",
+      "injection",
+      "epidural",
+      "steroid"
+    ],
+    "Psychiatry / Psychology": [
+      "axis",
+      "mental",
+      "psychiatric",
+      "disorder",
+      "suicidal",
+      "psychiatric history",
+      "mental status",
+      "hallucinations"
+    ],
+    "Urology": [
+      "bladder",
+      "prostate",
+      "the bladder",
+      "urethra",
+      "circumcision",
+      "penis",
+      "cystoscopy",
+      "scrotal"
+    ]
+  },
+  "misclassified_examples": {
+    "tfidf_lr": [
+      {
+        "note_id": 1659,
+        "title": "Diagnostic Cerebral Angiogram",
+        "true": "Neurology",
+        "pred": "Cardiovascular / Pulmonary",
+        "confidence": 0.9238,
+        "source_labels": "Neurology|Radiology"
+      },
+      {
+        "note_id": 3532,
+        "title": "Gastrointestinal Bleed - ER Visit",
+        "true": "Gastroenterology",
+        "pred": "General Medicine",
+        "confidence": 0.825,
+        "source_labels": "Consult - History and Phy.|Emergency Room Reports|Gastroenterology"
+      },
+      {
+        "note_id": 682,
+        "title": "Internal Jugular Vein Catheter Insertion",
+        "true": "Nephrology",
+        "pred": "Cardiovascular / Pulmonary",
+        "confidence": 0.8178,
+        "source_labels": "Nephrology|Surgery"
+      },
+      {
+        "note_id": 3594,
+        "title": "Discharge Summary - Cholelithiasis",
+        "true": "Gastroenterology",
+        "pred": "General Medicine",
+        "confidence": 0.7914,
+        "source_labels": "Discharge Summary|Gastroenterology"
+      },
+      {
+        "note_id": 3565,
+        "title": "ER Report - Stomach Pain",
+        "true": "Gastroenterology",
+        "pred": "General Medicine",
+        "confidence": 0.7571,
+        "source_labels": "Emergency Room Reports|Gastroenterology"
+      },
+      {
+        "note_id": 3755,
+        "title": "Exudative Tonsillitis",
+        "true": "ENT - Otolaryngology",
+        "pred": "General Medicine",
+        "confidence": 0.6771,
+        "source_labels": "Consult - History and Phy.|ENT - Otolaryngology"
+      },
+      {
+        "note_id": 52,
+        "title": "Prostatitis - Recheck",
+        "true": "Urology",
+        "pred": "General Medicine",
+        "confidence": 0.6536,
+        "source_labels": "SOAP / Chart / Progress Notes|Urology"
+      },
+      {
+        "note_id": 1450,
+        "title": "Atrial Flutter - Progress Note",
+        "true": "Cardiovascular / Pulmonary",
+        "pred": "General Medicine",
+        "confidence": 0.6176,
+        "source_labels": "Cardiovascular / Pulmonary|SOAP / Chart / Progress Notes"
+      }
+    ],
+    "distilbert": [
+      {
+        "note_id": 3362,
+        "title": "Gen Med Consult - 23",
+        "true": "General Medicine",
+        "pred": "ENT - Otolaryngology",
+        "confidence": 0.9842,
+        "source_labels": "Consult - History and Phy.|General Medicine"
+      },
+      {
+        "note_id": 3425,
+        "title": "Consult - Stasis Ulcer",
+        "true": "General Medicine",
+        "pred": "Orthopedic",
+        "confidence": 0.9805,
+        "source_labels": "Consult - History and Phy.|General Medicine"
+      },
+      {
+        "note_id": 30,
+        "title": "Urinary Retention - Followup",
+        "true": "Urology",
+        "pred": "Obstetrics / Gynecology",
+        "confidence": 0.9715,
+        "source_labels": "SOAP / Chart / Progress Notes|Urology"
+      },
+      {
+        "note_id": 3565,
+        "title": "ER Report - Stomach Pain",
+        "true": "Gastroenterology",
+        "pred": "General Medicine",
+        "confidence": 0.9566,
+        "source_labels": "Emergency Room Reports|Gastroenterology"
+      },
+      {
+        "note_id": 2097,
+        "title": "Ortho Office Visit",
+        "true": "Orthopedic",
+        "pred": "Pain Management",
+        "confidence": 0.9548,
+        "source_labels": "Office Notes|Orthopedic"
+      },
+      {
+        "note_id": 3334,
+        "title": "Gen Med Consult - 45",
+        "true": "General Medicine",
+        "pred": "Cardiovascular / Pulmonary",
+        "confidence": 0.9542,
+        "source_labels": "Consult - History and Phy.|General Medicine"
+      },
+      {
+        "note_id": 1659,
+        "title": "Diagnostic Cerebral Angiogram",
+        "true": "Neurology",
+        "pred": "Cardiovascular / Pulmonary",
+        "confidence": 0.9443,
+        "source_labels": "Neurology|Radiology"
+      },
+      {
+        "note_id": 3363,
+        "title": "Gen Med Consult - 2",
+        "true": "General Medicine",
+        "pred": "Ophthalmology",
+        "confidence": 0.9393,
+        "source_labels": "Consult - History and Phy.|General Medicine"
+      }
+    ]
+  }
+}

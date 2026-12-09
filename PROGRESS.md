@@ -4,7 +4,7 @@
 |---|---|---|
 | 0 Setup | done | lint clean, 4/4 tests pass |
 | 1 Data | done | 2,327 unique notes; clean set 13 classes / 1,653 notes; 11 tests pass |
-| 2 Classic ML | not started | |
+| 2 Classic ML | done | Clean macro-F1: TF-IDF 0.884, DistilBERT 0.858; all-labels 0.620 / 0.545 |
 | 3 LLM extraction + eval | not started | |
 | 4 Retrieval Q&A | not started | |
 | 5 API + Docker + UI | not started | |
@@ -64,6 +64,47 @@
   - Near-duplicates (template notes with small edits) are not removed. Phase 2 error analysis should check whether TF-IDF-similar pairs cross the train/test split.
   - In the all-labels set, "Surgery" now only covers notes with no specialty label, so it isn't the original Surgery class. This needs explaining in the comparison report.
 - **Next:** Phase 2, the TF-IDF baseline and DistilBERT on both label sets.
+
+## Phase 2: Classic ML (2026-12-10)
+- **Built** in `cna.classify`:
+  - `metrics`: macro/weighted F1, a per-class table, bootstrap CI, confusion-matrix plot.
+  - `common`: split loading, MLflow (SQLite), saving reports.
+  - `baseline`: TF-IDF + logistic regression, with C chosen on val.
+  - `transformer`: DistilBERT, plain PyTorch loop on MPS, early stopping.
+  - `compare`: clean vs all-labels.
+  - `analysis`: near-duplicates, truncation, confusions, features.
+  - `predict`: wrappers used later by the API.
+  - Make targets: `baseline`, `train-transformer`, `compare-labels`, `analyze`, `mlflow-ui`.
+  - Write-up in `reports/error_analysis.md`.
+- **Verified:** all 4 runs are in MLflow, one per model and label set. `make compare-labels` and `make analyze` print their reports. `make lint` is clean and 20 tests pass.
+
+  | Model | Labels | Test macro-F1 [95% CI] | Macro-F1 on shared notes |
+  |---|---|---|---|
+  | TF-IDF + LR | clean (13) | **0.884** [0.823, 0.925] | 0.884 |
+  | DistilBERT | clean (13) | 0.858 [0.802, 0.898] | 0.858 |
+  | TF-IDF + LR | all (39 in test) | 0.620 [0.555, 0.699] | 0.769 |
+  | DistilBERT | all (39 in test) | 0.545 [0.501, 0.639] | 0.834 |
+- **Findings:**
+  - TF-IDF is at least as good as DistilBERT (the confidence intervals overlap).
+  - General Medicine is the catch-all class where most errors end up. Much of that is label ambiguity.
+  - 60% of notes are longer than 512 tokens, and DistilBERT loses 7 points of accuracy on them (TF-IDF loses 4).
+  - Near-duplicate leakage is negligible (1.2% of test notes).
+  - DistilBERT is overconfident when it's wrong.
+  - All-labels with class weights: tiny classes stay unlearnable (recall 0.48–0.63), the headline number is noisy, and the document-type classes pull real-specialty notes away. **Keep the clean target.**
+- **Decisions:**
+  - **Macro-F1 is averaged over classes present in the test set.** A first version counted classes with no test notes as F1 = 0, and its bootstrap interval barely contained its own estimate. Caught and fixed. The test set wasn't used to choose anything, because the fix was in the metric code, not in model selection.
+  - **Plain PyTorch loop instead of HF `Trainer`**, so every training step can be explained.
+  - **Class weights use the same "balanced" formula in both models.**
+  - **Baseline C is chosen on val:** C = 100, at the edge of the grid, but val F1 is flat for C ≥ 10.
+  - **`LogisticRegression(alpha=1/C)`**, because sklearn 1.10 deprecates `C`.
+  - **MLflow uses a SQLite store** (`mlflow.db`), since the file store is deprecated in MLflow 3.
+- **Known issues and possible follow-ups:**
+  - Head+tail truncation for DistilBERT.
+  - A TF-IDF + DistilBERT ensemble.
+  - Confidence calibration (temperature scaling).
+  - 3 seeds for DistilBERT.
+  - Maybe Bio_ClinicalBERT.
+- **Next:** Phase 3, LLM extraction with Gemini plus your hand labels. You'll need a Gemini API key in `.env`.
 
 <!-- After each phase add a section:
 ## Phase N: <name> (YYYY-MM-DD)

@@ -1,0 +1,14 @@
+{
+  "macro_f1": 0.8580483812756123,
+  "weighted_f1": 0.8454863804192118,
+  "accuracy": 0.848605577689243,
+  "n_test": 251,
+  "macro_f1_ci95": [
+    0.8016145317084152,
+    0.8977082987853668
+  ],
+  "n_classes": 13,
+  "n_classes_in_test": 13,
+  "classes_f1_zero": 0,
+  "classes_under_5_test": 0
+}

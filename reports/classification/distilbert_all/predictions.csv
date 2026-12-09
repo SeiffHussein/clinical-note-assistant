@@ -1,0 +1,351 @@
+note_id,y_true,y_pred,confidence,label_clean,n_words
+3,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.911,Cardiovascular / Pulmonary,68
+15,Bariatrics,Gastroenterology,0.2385,,292
+17,Bariatrics,General Medicine,0.1925,,230
+23,Urology,Urology,0.9191,Urology,223
+27,Urology,Urology,0.459,,121
+28,Urology,Urology,0.5147,Urology,215
+29,Urology,Urology,0.8648,Urology,158
+30,Urology,Urology,0.7015,Urology,202
+52,Urology,Urology,0.8695,Urology,609
+60,Urology,Urology,0.8832,Urology,165
+61,Urology,Urology,0.86,Urology,684
+62,Urology,Urology,0.8894,Urology,1391
+80,Urology,Urology,0.9152,Urology,151
+84,Urology,Gastroenterology,0.6105,Urology,148
+85,Urology,Urology,0.6472,Urology,323
+92,Urology,Urology,0.8587,Urology,670
+99,Urology,Urology,0.8385,Urology,283
+100,Urology,Urology,0.8904,Urology,369
+109,Urology,Urology,0.9151,Urology,617
+122,Urology,General Medicine,0.255,,228
+123,Urology,Urology,0.8946,Urology,458
+152,Pediatrics - Neonatal,Pediatrics - Neonatal,0.5853,,241
+168,Urology,Pediatrics - Neonatal,0.6931,Urology,139
+175,Urology,Urology,0.8063,Urology,844
+179,Orthopedic,Podiatry,0.8292,Orthopedic,870
+204,Obstetrics / Gynecology,Obstetrics / Gynecology,0.9336,Obstetrics / Gynecology,739
+214,Neurosurgery,Orthopedic,0.8858,,250
+216,Pediatrics - Neonatal,ENT - Otolaryngology,0.9391,,390
+219,Orthopedic,Orthopedic,0.8752,Orthopedic,397
+227,Hematology - Oncology,Hematology - Oncology,0.6118,,147
+235,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.8834,Cardiovascular / Pulmonary,475
+237,Orthopedic,Orthopedic,0.7375,Orthopedic,176
+251,Orthopedic,Orthopedic,0.9059,Orthopedic,430
+253,Orthopedic,Orthopedic,0.9216,Orthopedic,1031
+256,Orthopedic,Orthopedic,0.9246,Orthopedic,726
+257,Orthopedic,Orthopedic,0.8713,Orthopedic,1423
+266,ENT - Otolaryngology,ENT - Otolaryngology,0.8644,ENT - Otolaryngology,309
+273,ENT - Otolaryngology,ENT - Otolaryngology,0.9168,ENT - Otolaryngology,146
+284,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.902,Cardiovascular / Pulmonary,495
+298,Podiatry,Podiatry,0.937,,881
+300,Dentistry,Dentistry,0.9461,,653
+303,Obstetrics / Gynecology,Obstetrics / Gynecology,0.9408,Obstetrics / Gynecology,808
+310,Obstetrics / Gynecology,Obstetrics / Gynecology,0.9373,Obstetrics / Gynecology,345
+311,Podiatry,Podiatry,0.9466,,660
+313,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.8946,Cardiovascular / Pulmonary,189
+325,Obstetrics / Gynecology,Obstetrics / Gynecology,0.8981,Obstetrics / Gynecology,304
+338,Dermatology,Dermatology,0.8644,,154
+357,ENT - Otolaryngology,ENT - Otolaryngology,0.9174,ENT - Otolaryngology,436
+379,Obstetrics / Gynecology,Obstetrics / Gynecology,0.9347,Obstetrics / Gynecology,656
+380,Nephrology,Nephrology,0.9049,Nephrology,1196
+386,Ophthalmology,Ophthalmology,0.9514,Ophthalmology,337
+394,Hematology - Oncology,Hematology - Oncology,0.6394,,390
+413,Gastroenterology,Surgery,0.5048,Gastroenterology,295
+414,Endocrinology,Endocrinology,0.9201,,434
+415,Surgery,Hematology - Oncology,0.6898,,304
+416,Surgery,Urology,0.617,,240
+424,Neurosurgery,Hematology - Oncology,0.286,,1053
+425,Podiatry,Rheumatology,0.1816,,180
+427,Hematology - Oncology,Surgery,0.3619,Hematology - Oncology,142
+430,Neurosurgery,Neurosurgery,0.6853,,199
+431,Neurosurgery,Pain Management,0.784,,292
+440,Ophthalmology,Ophthalmology,0.9615,Ophthalmology,237
+463,Orthopedic,Orthopedic,0.917,Orthopedic,849
+473,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.8768,Cardiovascular / Pulmonary,138
+474,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.8526,Cardiovascular / Pulmonary,226
+478,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9272,Cardiovascular / Pulmonary,509
+482,Orthopedic,Orthopedic,0.8943,Orthopedic,614
+509,Gastroenterology,Gastroenterology,0.9231,Gastroenterology,705
+511,Cosmetic / Plastic Surgery,Cosmetic / Plastic Surgery,0.8524,,598
+522,Nephrology,Nephrology,0.9018,Nephrology,599
+531,ENT - Otolaryngology,ENT - Otolaryngology,0.9346,ENT - Otolaryngology,216
+534,ENT - Otolaryngology,ENT - Otolaryngology,0.9254,ENT - Otolaryngology,339
+535,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9349,Cardiovascular / Pulmonary,954
+556,Podiatry,Podiatry,0.9302,,900
+572,Neurosurgery,Pain Management,0.8955,,198
+573,Neurosurgery,Pain Management,0.6783,,892
+578,Obstetrics / Gynecology,Obstetrics / Gynecology,0.9344,Obstetrics / Gynecology,615
+584,Obstetrics / Gynecology,Obstetrics / Gynecology,0.9266,Obstetrics / Gynecology,650
+586,Obstetrics / Gynecology,Obstetrics / Gynecology,0.921,Obstetrics / Gynecology,562
+593,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.8329,Cardiovascular / Pulmonary,493
+600,Gastroenterology,Gastroenterology,0.6441,Gastroenterology,303
+602,Orthopedic,Orthopedic,0.9163,Orthopedic,1105
+604,Ophthalmology,Ophthalmology,0.9412,Ophthalmology,276
+607,Surgery,Cardiovascular / Pulmonary,0.6421,,92
+617,Obstetrics / Gynecology,Obstetrics / Gynecology,0.9388,Obstetrics / Gynecology,680
+627,Obstetrics / Gynecology,Obstetrics / Gynecology,0.938,Obstetrics / Gynecology,731
+631,Nephrology,Nephrology,0.8952,Nephrology,895
+637,Gastroenterology,Gastroenterology,0.9229,Gastroenterology,402
+641,Gastroenterology,Gastroenterology,0.9302,Gastroenterology,494
+645,Gastroenterology,Gastroenterology,0.9256,Gastroenterology,150
+647,Gastroenterology,Gastroenterology,0.9124,Gastroenterology,490
+666,Orthopedic,Orthopedic,0.9093,Orthopedic,869
+668,Orthopedic,Orthopedic,0.5311,Orthopedic,811
+676,Ophthalmology,Ophthalmology,0.9615,Ophthalmology,718
+679,Orthopedic,Orthopedic,0.9289,Orthopedic,571
+682,Nephrology,Nephrology,0.8804,Nephrology,333
+707,Orthopedic,Orthopedic,0.8819,Orthopedic,604
+721,General Medicine,Cosmetic / Plastic Surgery,0.451,,461
+728,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.5119,Cardiovascular / Pulmonary,256
+732,Nephrology,Nephrology,0.9011,Nephrology,368
+733,Neurosurgery,Neurosurgery,0.8917,,869
+739,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.937,Cardiovascular / Pulmonary,767
+740,Gastroenterology,Gastroenterology,0.9282,Gastroenterology,608
+754,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9358,Cardiovascular / Pulmonary,418
+757,Orthopedic,Orthopedic,0.4671,Orthopedic,773
+759,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9366,Cardiovascular / Pulmonary,341
+771,Dentistry,Dentistry,0.7539,,671
+773,Dentistry,Dentistry,0.8938,,842
+774,Gastroenterology,Gastroenterology,0.9396,Gastroenterology,225
+784,Orthopedic,Orthopedic,0.8926,Orthopedic,340
+795,Nephrology,Nephrology,0.8929,,1046
+809,Ophthalmology,Cosmetic / Plastic Surgery,0.2748,,332
+816,Hematology - Oncology,Hematology - Oncology,0.8455,Hematology - Oncology,204
+824,Gastroenterology,Gastroenterology,0.9272,Gastroenterology,295
+836,Gastroenterology,Gastroenterology,0.9371,Gastroenterology,441
+837,Gastroenterology,Gastroenterology,0.9298,Gastroenterology,331
+850,Cosmetic / Plastic Surgery,Surgery,0.3346,,531
+854,Pain Management,Pain Management,0.9383,Pain Management,233
+858,Gastroenterology,Gastroenterology,0.9299,Gastroenterology,210
+869,Gastroenterology,Gastroenterology,0.9187,Gastroenterology,191
+877,Gastroenterology,Gastroenterology,0.9409,Gastroenterology,452
+878,Gastroenterology,Gastroenterology,0.9349,Gastroenterology,297
+888,Orthopedic,Orthopedic,0.8956,Orthopedic,203
+891,Orthopedic,Orthopedic,0.7452,Orthopedic,300
+893,ENT - Otolaryngology,Pediatrics - Neonatal,0.418,,133
+895,Surgery,Surgery,0.3868,,144
+896,Obstetrics / Gynecology,Obstetrics / Gynecology,0.9353,Obstetrics / Gynecology,225
+902,Podiatry,Podiatry,0.8881,,80
+906,Dentistry,Dentistry,0.9278,,596
+908,Obstetrics / Gynecology,Obstetrics / Gynecology,0.9227,Obstetrics / Gynecology,300
+912,Obstetrics / Gynecology,Obstetrics / Gynecology,0.8954,Obstetrics / Gynecology,251
+913,Obstetrics / Gynecology,Obstetrics / Gynecology,0.929,Obstetrics / Gynecology,395
+921,Neurosurgery,Orthopedic,0.6173,,1124
+923,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9252,Cardiovascular / Pulmonary,620
+926,Obstetrics / Gynecology,Obstetrics / Gynecology,0.9401,Obstetrics / Gynecology,640
+931,Obstetrics / Gynecology,Obstetrics / Gynecology,0.9403,Obstetrics / Gynecology,554
+956,Neurosurgery,Neurosurgery,0.8662,,446
+967,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.921,Cardiovascular / Pulmonary,821
+968,ENT - Otolaryngology,ENT - Otolaryngology,0.8888,ENT - Otolaryngology,291
+973,Gastroenterology,Gastroenterology,0.9333,Gastroenterology,451
+982,Gastroenterology,Gastroenterology,0.9355,Gastroenterology,303
+999,Gastroenterology,Gastroenterology,0.9348,Gastroenterology,254
+1007,Gastroenterology,Gastroenterology,0.9321,Gastroenterology,162
+1012,Orthopedic,Podiatry,0.6875,Orthopedic,760
+1013,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9319,Cardiovascular / Pulmonary,785
+1018,Gastroenterology,Gastroenterology,0.9372,Gastroenterology,148
+1021,Orthopedic,Orthopedic,0.858,Orthopedic,943
+1036,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.928,Cardiovascular / Pulmonary,583
+1052,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.8047,Cardiovascular / Pulmonary,170
+1066,Ophthalmology,Ophthalmology,0.9624,Ophthalmology,313
+1071,Ophthalmology,Ophthalmology,0.9618,Ophthalmology,317
+1075,Orthopedic,Orthopedic,0.9018,Orthopedic,204
+1092,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9343,Cardiovascular / Pulmonary,476
+1095,Cardiovascular / Pulmonary,Sleep Medicine,0.8168,Cardiovascular / Pulmonary,408
+1103,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9366,Cardiovascular / Pulmonary,592
+1107,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9358,Cardiovascular / Pulmonary,471
+1117,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9222,Cardiovascular / Pulmonary,537
+1132,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9071,Cardiovascular / Pulmonary,106
+1145,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.6756,Cardiovascular / Pulmonary,206
+1148,Surgery,Surgery,0.3884,,218
+1149,Surgery,Surgery,0.4897,,387
+1153,ENT - Otolaryngology,ENT - Otolaryngology,0.9425,ENT - Otolaryngology,366
+1161,Cosmetic / Plastic Surgery,Ophthalmology,0.8087,,310
+1168,Cosmetic / Plastic Surgery,Cosmetic / Plastic Surgery,0.5585,,323
+1172,Dermatology,Surgery,0.4566,,242
+1177,Surgery,Urology,0.9168,,314
+1186,Ophthalmology,Hematology - Oncology,0.6968,,427
+1200,Orthopedic,Podiatry,0.6154,Orthopedic,1393
+1202,Cardiovascular / Pulmonary,Pain Management,0.3901,Cardiovascular / Pulmonary,337
+1219,Orthopedic,Orthopedic,0.8916,Orthopedic,698
+1240,Neurosurgery,Neurosurgery,0.9179,,997
+1241,Neurosurgery,Neurosurgery,0.8876,,436
+1249,Neurosurgery,Neurosurgery,0.8339,,185
+1257,Neurosurgery,Neurosurgery,0.8889,,766
+1261,Neurosurgery,Neurosurgery,0.9215,,1262
+1264,ENT - Otolaryngology,ENT - Otolaryngology,0.9322,ENT - Otolaryngology,193
+1267,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9356,Cardiovascular / Pulmonary,1121
+1268,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.8296,Cardiovascular / Pulmonary,737
+1274,ENT - Otolaryngology,ENT - Otolaryngology,0.9266,ENT - Otolaryngology,305
+1276,Orthopedic,Surgery,0.4464,Orthopedic,205
+1284,Obstetrics / Gynecology,Obstetrics / Gynecology,0.7294,Obstetrics / Gynecology,645
+1286,Speech - Language,Speech - Language,0.9048,,241
+1294,Neurology,Neurology,0.5141,Neurology,225
+1295,General Medicine,General Medicine,0.5677,General Medicine,247
+1314,Cardiovascular / Pulmonary,General Medicine,0.5106,Cardiovascular / Pulmonary,331
+1344,Ophthalmology,Ophthalmology,0.1859,Ophthalmology,47
+1347,SOAP / Chart / Progress Notes,Speech - Language,0.1146,,140
+1366,General Medicine,General Medicine,0.6848,General Medicine,708
+1376,General Medicine,General Medicine,0.3709,General Medicine,273
+1383,General Medicine,Allergy / Immunology,0.3733,General Medicine,283
+1417,Endocrinology,General Medicine,0.5552,,449
+1421,Diets and Nutritions,Diets and Nutritions,0.2418,,314
+1425,Hematology - Oncology,Neurology,0.5542,,243
+1436,Ophthalmology,Ophthalmology,0.9536,Ophthalmology,374
+1437,Hospice - Palliative Care,General Medicine,0.4104,,432
+1442,Diets and Nutritions,Diets and Nutritions,0.2426,,489
+1445,SOAP / Chart / Progress Notes,Cardiovascular / Pulmonary,0.8982,,749
+1450,Cardiovascular / Pulmonary,General Medicine,0.5555,Cardiovascular / Pulmonary,598
+1456,Hematology - Oncology,Hematology - Oncology,0.8072,Hematology - Oncology,182
+1458,Sleep Medicine,Sleep Medicine,0.9536,,214
+1462,Sleep Medicine,Sleep Medicine,0.951,,527
+1463,Sleep Medicine,Sleep Medicine,0.8023,,352
+1480,Rheumatology,General Medicine,0.6074,,429
+1484,Rheumatology,General Medicine,0.4707,,361
+1507,Gastroenterology,Nephrology,0.8285,Gastroenterology,152
+1518,Podiatry,Podiatry,0.9194,,57
+1536,Nephrology,Nephrology,0.8783,Nephrology,94
+1542,Hematology - Oncology,Hematology - Oncology,0.739,Hematology - Oncology,106
+1558,Neurology,Obstetrics / Gynecology,0.7453,,766
+1567,Radiology,Neurology,0.5204,,269
+1568,Orthopedic,Orthopedic,0.2722,Orthopedic,70
+1578,Neurology,Neurology,0.9138,Neurology,271
+1580,Podiatry,Podiatry,0.8804,,342
+1582,Chiropractic,Neurology,0.8398,,458
+1586,Neurology,Neurology,0.9387,,245
+1591,Neurology,Neurology,0.9032,,667
+1594,Neurology,Neurology,0.7937,Neurology,823
+1596,Neurology,Neurology,0.4981,Neurology,687
+1601,Neurology,Neurology,0.6779,Neurology,660
+1614,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9168,Cardiovascular / Pulmonary,155
+1616,Radiology,Cardiovascular / Pulmonary,0.4795,,75
+1618,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9114,Cardiovascular / Pulmonary,184
+1627,Hematology - Oncology,Hematology - Oncology,0.7528,Hematology - Oncology,230
+1638,Physical Medicine - Rehab,Neurology,0.4436,,303
+1652,Physical Medicine - Rehab,Physical Medicine - Rehab,0.5391,,300
+1654,Neurology,Sleep Medicine,0.5286,Neurology,129
+1655,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9205,Cardiovascular / Pulmonary,137
+1659,Neurology,Cardiovascular / Pulmonary,0.3656,Neurology,572
+1660,Obstetrics / Gynecology,Obstetrics / Gynecology,0.2788,Obstetrics / Gynecology,167
+1667,Nephrology,Nephrology,0.8957,Nephrology,166
+1674,Orthopedic,Radiology,0.2721,Orthopedic,340
+1690,Neurology,Neurology,0.5837,Neurology,90
+1695,Cardiovascular / Pulmonary,Radiology,0.243,Cardiovascular / Pulmonary,258
+1699,Neurology,Neurology,0.9291,Neurology,360
+1703,Obstetrics / Gynecology,Obstetrics / Gynecology,0.7354,,235
+1709,Nephrology,Nephrology,0.7594,,114
+1735,Neurology,Neurology,0.9206,Neurology,497
+1748,Neurology,Neurology,0.9026,Neurology,434
+1759,Psychiatry / Psychology,Psychiatry / Psychology,0.8522,Psychiatry / Psychology,1099
+1761,Psychiatry / Psychology,Psychiatry / Psychology,0.8946,Psychiatry / Psychology,661
+1774,Psychiatry / Psychology,Psychiatry / Psychology,0.9092,Psychiatry / Psychology,1869
+1776,Psychiatry / Psychology,Psychiatry / Psychology,0.8997,Psychiatry / Psychology,807
+1787,Psychiatry / Psychology,Psychiatry / Psychology,0.5152,Psychiatry / Psychology,570
+1793,Psychiatry / Psychology,General Medicine,0.5635,Psychiatry / Psychology,515
+1807,Psychiatry / Psychology,Psychiatry / Psychology,0.921,Psychiatry / Psychology,814
+1808,Psychiatry / Psychology,Psychiatry / Psychology,0.9003,Psychiatry / Psychology,556
+1864,Physical Medicine - Rehab,Physical Medicine - Rehab,0.7779,,713
+1887,Endocrinology,Endocrinology,0.9089,,1037
+1888,Pediatrics - Neonatal,Pediatrics - Neonatal,0.8646,,491
+1900,Pediatrics - Neonatal,Pediatrics - Neonatal,0.7442,,397
+1902,Pediatrics - Neonatal,Pediatrics - Neonatal,0.4662,,417
+1916,Pediatrics - Neonatal,Pediatrics - Neonatal,0.7482,,600
+1917,Pediatrics - Neonatal,Pediatrics - Neonatal,0.4745,,318
+1925,Pediatrics - Neonatal,Pediatrics - Neonatal,0.7843,,536
+1942,Pediatrics - Neonatal,ENT - Otolaryngology,0.931,,212
+1946,Dermatology,Dermatology,0.6141,,175
+1950,Allergy / Immunology,Pediatrics - Neonatal,0.7735,,390
+1955,Pain Management,Pain Management,0.9361,Pain Management,619
+1959,Pain Management,Pain Management,0.9291,Pain Management,189
+1966,Pain Management,Pain Management,0.9365,Pain Management,193
+1980,Pain Management,Pain Management,0.876,Pain Management,260
+1983,Pain Management,Orthopedic,0.6099,Pain Management,68
+1987,Pain Management,Cardiovascular / Pulmonary,0.3501,Pain Management,90
+2002,Pain Management,Pain Management,0.9116,Pain Management,235
+2090,Orthopedic,General Medicine,0.5465,Orthopedic,941
+2097,Orthopedic,Pain Management,0.3944,Orthopedic,117
+2114,Orthopedic,Cardiovascular / Pulmonary,0.7356,Orthopedic,313
+2159,Orthopedic,General Medicine,0.5195,Orthopedic,907
+2193,Orthopedic,Orthopedic,0.8219,Orthopedic,275
+2210,Orthopedic,Orthopedic,0.4742,Orthopedic,697
+2303,Orthopedic,General Medicine,0.4293,Orthopedic,781
+2414,Ophthalmology,Ophthalmology,0.9508,Ophthalmology,227
+2434,Ophthalmology,Ophthalmology,0.946,Ophthalmology,317
+2465,General Medicine,General Medicine,0.8331,General Medicine,182
+2471,General Medicine,General Medicine,0.6261,General Medicine,228
+2472,General Medicine,General Medicine,0.5342,General Medicine,283
+2478,General Medicine,General Medicine,0.281,General Medicine,442
+2484,General Medicine,General Medicine,0.7215,General Medicine,579
+2485,Office Notes,Office Notes,0.6397,,144
+2497,Cardiovascular / Pulmonary,General Medicine,0.6433,Cardiovascular / Pulmonary,232
+2499,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.8048,Cardiovascular / Pulmonary,334
+2612,Obstetrics / Gynecology,Obstetrics / Gynecology,0.9243,Obstetrics / Gynecology,278
+2647,Obstetrics / Gynecology,Obstetrics / Gynecology,0.9249,Obstetrics / Gynecology,397
+2802,Neurology,Urology,0.7742,Neurology,1352
+2804,Neurology,Neurology,0.9174,Neurology,656
+2854,Neurology,Neurology,0.9356,Neurology,429
+2860,Neurology,Urology,0.1877,Neurology,633
+2864,Emergency Room Reports,General Medicine,0.5491,,870
+2905,Neurology,Neurology,0.7517,Neurology,968
+2906,Neurology,Neurology,0.9184,Neurology,409
+2908,Neurology,Hematology - Oncology,0.6744,Neurology,683
+2943,Neurology,Neurology,0.9121,Neurology,617
+2948,Neurology,Neurology,0.8923,Neurology,1012
+2993,Nephrology,General Medicine,0.4866,Nephrology,431
+3014,Nephrology,Nephrology,0.8756,Nephrology,350
+3075,Cardiovascular / Pulmonary,Hematology - Oncology,0.4885,Cardiovascular / Pulmonary,72
+3089,Lab Medicine - Pathology,Lab Medicine - Pathology,0.7957,,327
+3107,IME-QME-Work Comp etc.,Orthopedic,0.255,,265
+3113,Hematology - Oncology,Hematology - Oncology,0.7768,,538
+3142,Hematology - Oncology,Hematology - Oncology,0.8476,Hematology - Oncology,209
+3152,Hematology - Oncology,Hematology - Oncology,0.816,Hematology - Oncology,611
+3156,Hematology - Oncology,Neurology,0.7157,Hematology - Oncology,588
+3229,General Medicine,General Medicine,0.4233,General Medicine,696
+3232,General Medicine,Cardiovascular / Pulmonary,0.7286,General Medicine,422
+3233,General Medicine,General Medicine,0.527,General Medicine,1403
+3271,General Medicine,Dermatology,0.6825,General Medicine,464
+3281,General Medicine,Orthopedic,0.1565,General Medicine,570
+3289,General Medicine,General Medicine,0.5911,General Medicine,353
+3319,General Medicine,General Medicine,0.7465,General Medicine,379
+3332,General Medicine,Discharge Summary,0.5432,General Medicine,699
+3334,General Medicine,Gastroenterology,0.5582,General Medicine,336
+3348,General Medicine,General Medicine,0.7019,General Medicine,373
+3362,General Medicine,ENT - Otolaryngology,0.8039,General Medicine,253
+3363,General Medicine,Ophthalmology,0.9046,General Medicine,72
+3368,General Medicine,ENT - Otolaryngology,0.2506,General Medicine,259
+3370,General Medicine,General Medicine,0.465,General Medicine,895
+3383,General Medicine,General Medicine,0.6295,General Medicine,447
+3402,General Medicine,General Medicine,0.5228,General Medicine,533
+3404,General Medicine,Nephrology,0.3391,General Medicine,590
+3407,General Medicine,Discharge Summary,0.4846,General Medicine,600
+3409,General Medicine,Gastroenterology,0.3416,General Medicine,638
+3410,General Medicine,General Medicine,0.4116,General Medicine,406
+3425,General Medicine,Podiatry,0.6448,General Medicine,628
+3461,Emergency Room Reports,Gastroenterology,0.868,,537
+3532,Gastroenterology,General Medicine,0.5052,Gastroenterology,528
+3565,Gastroenterology,Gastroenterology,0.4329,Gastroenterology,559
+3594,Gastroenterology,Urology,0.7989,Gastroenterology,375
+3596,Gastroenterology,Obstetrics / Gynecology,0.3044,Gastroenterology,533
+3607,Gastroenterology,Gastroenterology,0.742,Gastroenterology,708
+3752,ENT - Otolaryngology,ENT - Otolaryngology,0.8678,ENT - Otolaryngology,921
+3755,ENT - Otolaryngology,Pediatrics - Neonatal,0.4387,ENT - Otolaryngology,589
+3884,Discharge Summary,Nephrology,0.8397,,571
+3895,Cardiovascular / Pulmonary,Discharge Summary,0.5809,Cardiovascular / Pulmonary,828
+3932,Discharge Summary,Orthopedic,0.278,,708
+4013,Dermatology,Dermatology,0.844,,2332
+4085,Consult - History and Phy.,Gastroenterology,0.9197,,1922
+4120,Cardiovascular / Pulmonary,General Medicine,0.3823,Cardiovascular / Pulmonary,176
+4154,Cardiovascular / Pulmonary,General Medicine,0.5837,Cardiovascular / Pulmonary,345
+4178,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.383,Cardiovascular / Pulmonary,1013
+4490,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9049,Cardiovascular / Pulmonary,539
+4511,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.4866,Cardiovascular / Pulmonary,339
+4535,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.785,Cardiovascular / Pulmonary,256
+4567,Bariatrics,Bariatrics,0.4651,,192
+4608,Chiropractic,Physical Medicine - Rehab,0.5068,,471
+4678,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.7906,Cardiovascular / Pulmonary,54
+4686,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.8525,Cardiovascular / Pulmonary,124
+4687,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.8828,Cardiovascular / Pulmonary,131
+4805,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9152,Cardiovascular / Pulmonary,341
+4810,Cardiovascular / Pulmonary,Cardiovascular / Pulmonary,0.9055,Cardiovascular / Pulmonary,186
+4981,Autopsy,Cardiovascular / Pulmonary,0.9244,,1313
