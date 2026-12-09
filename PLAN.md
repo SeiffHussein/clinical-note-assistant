@@ -11,7 +11,7 @@ that covers bias, hallucination and privacy.
 |---|---|
 | LLM provider | Google Gemini by default, behind one `LLMClient` interface. A `FakeLLM` (no network) is the second implementation, used in tests and to show the provider can be swapped. |
 | Hardware | Apple Silicon with 16 GB+ RAM, so we fine-tune DistilBERT on the Mac GPU (PyTorch MPS backend). |
-| Classification target | Real specialties only. Drop document-type labels (Consult, Discharge Summary, SOAP/Progress Notes, Letters, Office Notes, etc.) and "Surgery", which overlaps every specialty. Keep classes with ≥ 50 notes (expect ~12–15). This is the main task. Phase 2 also trains both models on **all ~40 labels** with class weights and measures the difference, so the decision is backed by evidence. |
+| Classification target | Real specialties only. Drop document-type and setting labels (Surgery, Consult, Discharge Summary, SOAP/Progress Notes, Letters, Office Notes, ER Reports, IME-QME, Radiology). Keep classes with ≥ 40 notes, which gives 13 classes and 1,653 notes. *(Updated in Phase 1: deduplication left far fewer notes than expected, so ≥ 50 would have kept only 11 classes.)* This is the main task. Phase 2 also trains both models on **all ~40 labels** with class weights and measures the difference, so the decision is backed by evidence. |
 | Demo UI | A small Streamlit app that calls the API |
 
 ---

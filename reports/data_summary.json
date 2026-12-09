@@ -1,0 +1,77 @@
+{
+  "cleaning_steps": {
+    "raw rows": 4999,
+    "after dropping empty transcriptions": 4966,
+    "after deduplicating identical texts": 2357,
+    "after dropping notes under 20 words": 2327,
+    "notes with a clean specialty label": 1653
+  },
+  "clean": {
+    "n_classes": 13,
+    "counts": {
+      "Cardiovascular / Pulmonary": 325,
+      "ENT - Otolaryngology": 77,
+      "Gastroenterology": 179,
+      "General Medicine": 198,
+      "Hematology - Oncology": 56,
+      "Nephrology": 49,
+      "Neurology": 122,
+      "Obstetrics / Gynecology": 139,
+      "Ophthalmology": 75,
+      "Orthopedic": 218,
+      "Pain Management": 47,
+      "Psychiatry / Psychology": 40,
+      "Urology": 128
+    }
+  },
+  "all": {
+    "n_classes": 40,
+    "counts": {
+      "Cardiovascular / Pulmonary": 325,
+      "Orthopedic": 218,
+      "General Medicine": 204,
+      "Gastroenterology": 183,
+      "Neurology": 152,
+      "Obstetrics / Gynecology": 143,
+      "Urology": 133,
+      "Neurosurgery": 93,
+      "Hematology - Oncology": 82,
+      "ENT - Otolaryngology": 81,
+      "Ophthalmology": 78,
+      "Nephrology": 76,
+      "Pediatrics - Neonatal": 61,
+      "Pain Management": 54,
+      "Psychiatry / Psychology": 51,
+      "Surgery": 49,
+      "Podiatry": 47,
+      "Dentistry": 27,
+      "Dermatology": 26,
+      "Cosmetic / Plastic Surgery": 25,
+      "Physical Medicine - Rehab": 21,
+      "Endocrinology": 19,
+      "Sleep Medicine": 19,
+      "Bariatrics": 18,
+      "Emergency Room Reports": 15,
+      "SOAP / Chart / Progress Notes": 14,
+      "Radiology": 12,
+      "Chiropractic": 12,
+      "Discharge Summary": 11,
+      "Rheumatology": 10,
+      "Diets and Nutritions": 10,
+      "Speech - Language": 9,
+      "Lab Medicine - Pathology": 8,
+      "Allergy / Immunology": 7,
+      "IME-QME-Work Comp etc.": 7,
+      "Autopsy": 7,
+      "Hospice - Palliative Care": 6,
+      "Office Notes": 6,
+      "Consult - History and Phy.": 5,
+      "Letters": 3
+    }
+  },
+  "split_sizes": {
+    "train": 1627,
+    "test": 350,
+    "val": 350
+  }
+}

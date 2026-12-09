@@ -5,8 +5,12 @@ description = "Specialty classification, LLM extraction and retrieval Q&A over d
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "kagglehub>=1.0.3",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
+    "scikit-learn>=1.10.0",
 ]
 
 [dependency-groups]
