@@ -1,0 +1,26 @@
+# Secrets
+.env
+
+# Data and model artifacts (recreated by `make data` / training)
+data/raw/
+data/processed/
+models/
+mlruns/
+mlartifacts/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Notebooks / OS / editors
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
