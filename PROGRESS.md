@@ -8,7 +8,7 @@
 | 3 LLM extraction + eval | in progress | Ollama qwen3:8b + Gemini working (37 tests + live); waiting for gold labels |
 | 4 Retrieval Q&A | done | MRR@10: dense 0.843, hybrid 0.836, BM25 0.632; 122/122 citations valid; 3/3 unanswerable → not found |
 | 5 API + Docker + UI | done | API, monitoring, UI verified live and in Docker (76 tests); /classify p50 5 ms |
-| 6 Model card + README | not started | |
+| 6 Model card + README | done | fresh clone reproduces test macro-F1 0.884 exactly; every card number traced to reports/ |
 | 7 FHIR (stretch) | not started | |
 
 ## Phase 0: Setup (2026-12-10)
@@ -272,6 +272,28 @@
   - Extraction again put "daily" in `route`, left out the timeframe, and missed the LAD stenosis diagnosis. This adds to the evidence for prompt v2.
   - Docker Desktop doesn't add `docker` to the shell PATH until its CLI tools are installed (Settings → Advanced). Until then it lives at `/Applications/Docker.app/Contents/Resources/bin/docker`.
 - **Next:** Phase 6, the model card and README. Phase 3 scoring is still waiting on the 10 dev-note labels.
+
+## Phase 6: Model card + README (2026-12-11)
+- **Built:**
+  - **`MODEL_CARD.md`**, organised as:
+    - intended use and out-of-scope uses (no diagnosis, no PHI on the free tier, English only, only the 13 specialties)
+    - data provenance (US transcription samples, not Gulf/UAE EHR; no demographics, so **subgroup fairness can't be measured**)
+    - per-specialty F1 for both models, with the weak spots called out (General Medicine as a catch-all, low TF-IDF recall for Nephrology and Pain Management, unstable small classes, truncation, overconfidence)
+    - extraction, stated honestly as **not yet measured**, with the error types seen so far
+    - retrieval and answer metrics
+    - a table of what each hallucination safeguard catches and misses
+    - privacy, monitoring, recommendations and ethics
+  - **`README.md`:** overview, a Mermaid architecture diagram, results tables, quickstart, service and Docker usage, an endpoint table, Gemini notes, the labelling workflow, the project layout, key design decisions and "what I'd do next".
+- **Verified:**
+  - **Fresh clone** in a scratch folder, following only the README: `uv sync` → `make test` (75 passed, 1 skipped; the skipped test needs `make data`) → `make data` → `make baseline`. Total 1 min 23 s. Test macro-F1 and its CI came out **identical** to the committed `metrics.json`, and `data_summary.json` was identical too.
+  - **Number check:** a script compared every number in the model card and README with the files in `reports/`, and all of them are there. I removed two numbers that weren't backed by `reports/`: a "15× faster" claim and the chunk count. A link check found no broken local links.
+  - **Diagram:** rendered with Mermaid 11 in a browser. I switched it to a top-to-bottom layout and shortened the titles after the first render overlapped.
+- **Decisions:**
+  - **Only numbers from `reports/` in the card,** so every claim can be checked against a committed file. Numbers measured by hand (API latency, Docker timings) stay in PROGRESS.md.
+  - **Extraction has no accuracy claim** until the gold labels exist. Qualitative error types are listed instead.
+- **Next:**
+  - Label the 10 dev notes, measure prompt v1, and iterate to v2 on dev only. Then label the 40 test notes and do the final test evaluation. Then update MODEL_CARD.md §5.2 and the README extraction line.
+  - Phase 7 (FHIR) is optional.
 
 ## Phase N: <name> (YYYY-MM-DD)
 - Built:
