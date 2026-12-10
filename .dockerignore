@@ -1,0 +1,14 @@
+# Keep the build context small and free of secrets and data.
+.env
+.venv/
+data/
+models/
+mlruns/
+mlartifacts/
+mlflow.db
+logs/
+reports/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+.git/

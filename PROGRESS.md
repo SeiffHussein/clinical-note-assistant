@@ -7,7 +7,7 @@
 | 2 Classic ML | done | Clean macro-F1: TF-IDF 0.884, DistilBERT 0.858; all-labels 0.620 / 0.545 |
 | 3 LLM extraction + eval | in progress | Ollama qwen3:8b + Gemini working (37 tests + live); waiting for gold labels |
 | 4 Retrieval Q&A | done | MRR@10: dense 0.843, hybrid 0.836, BM25 0.632; 122/122 citations valid; 3/3 unanswerable → not found |
-| 5 API + Docker + UI | not started | |
+| 5 API + Docker + UI | in progress | API, monitoring and UI verified live (76 tests); Docker files written, not built (Docker not installed) |
 | 6 Model card + README | not started | |
 | 7 FHIR (stretch) | not started | |
 
@@ -208,6 +208,47 @@
   - Strip question boilerplate ("which notes", "find", "patients") from BM25 queries, and add drug-name and abbreviation questions. These should be a new, separately reported question set, so the current one isn't tuned on.
   - A note that the model mentions as *not* matching ("NOT_FOUND for note:958") is still parsed as a citation.
   - Next step: Phase 5 (FastAPI, Streamlit, Docker, monitoring). Docker isn't installed yet. Phase 3 is still waiting on the 10 dev-note labels.
+
+## Phase 5: API, monitoring, UI, Docker, part 1 (2026-12-11)
+- **Built:**
+  - **`src/cna/api/main.py` (FastAPI):**
+    - Endpoints: `GET /health`, `POST /classify` (`baseline|distilbert` → label + top 3), `POST /extract`, `POST /ask`.
+    - Models load once at startup. Anything missing shows up under `problems` in `/health`, and that endpoint returns 503 instead of the service crashing.
+    - Pydantic request models validate input (note ≤ 30k characters, `k` from 1 to 10) and drive the `/docs` page.
+    - `create_app(loader=...)` lets the tests inject fake models.
+  - **`src/cna/api/monitoring.py`:**
+    - Middleware writes one JSONL line per request: endpoint, status, latency, input length, model version, predicted label and probability, grounding rate, item count, retries, found, citation counts.
+    - An **allow-list of fields** makes `log_request` refuse anything else, for example `text`.
+    - `summarize()` reports latency p50/p95 and error rate per endpoint, the predicted-class distribution with its total variation distance from the training split, the low-confidence rate, the mean grounding rate, the retry rate and the not-found rate.
+  - **`scripts/monitor_report.py`** (`make monitor`).
+  - **`src/cna/ui/app.py` (Streamlit, `make ui`):** talks to the API over HTTP only. It has a note tab (specialty and extracted fields; ungrounded items highlighted red with "NOT IN NOTE") and a Q&A tab (answer plus sources, with the cited ones marked). It uses a synthetic example note, not one from the dataset, and shows a "not for clinical use" banner.
+  - **Docker:**
+    - `Dockerfile`: python:3.12-slim + uv, built from `uv.lock`, runs as a non-root user, and models are not baked into the image.
+    - `docker-compose.yml`: api + ui; `models/` mounted read-only, `logs/` mounted, a volume for the Hugging Face cache, a healthcheck, and Ollama reached at `host.docker.internal`.
+    - `.dockerignore` excludes `.env`, data, models and logs.
+  - **`pyproject.toml`:** Linux installs **CPU-only torch** from the PyTorch CPU index (the default Linux wheels pull in about 3 GB of CUDA); macOS keeps MPS.
+- **Verified:**
+  - 76 tests pass (17 new). The API tests use fake models and FakeLLM and cover 503/502/422 errors and invalid citations. A privacy test sends a unique marker in a note and a question and checks it never appears in the log.
+  - **Live** (`make api`, real models, qwen3:8b):
+    - `/health` lists all 4 services; startup takes about 11 s.
+    - 40 `/classify` calls on 20 validation notes: 15/20 correct for both models; p50 latency 5 ms, p95 31 ms.
+    - Empty text → 422.
+    - `/extract` on the synthetic note: 200 in 33 s, 7 items, grounding 1.0.
+    - `/ask` "carpal tunnel release" → 5 cited notes in 19 s.
+    - `/ask` "COVID-19" → "Not found in the notes".
+    - `make monitor` printed the summary. A search of the 44-line log for note and question words found 0 matches.
+  - The Streamlit UI was clicked through in a browser: classify, extract and ask all work. After the first look I fixed the layout, so the extracted names are visible and the evidence column comes last.
+  - **Not verified:** `docker compose up --build`, because Docker isn't installed on this Mac.
+- **Decisions:**
+  - **No LLM disk cache in the API.** Model replies quote patient notes, so caching them on a server would store patient text. Offline evaluation still uses the cache.
+  - **The UI calls the API instead of importing the models,** so the same image runs either service and the UI holds no data or models.
+  - **Total variation distance for drift,** because it's easy to explain: the share of predictions that would have to change to match the training mix.
+- **Findings:**
+  - **Drift on small samples is noisy.** 40 in-distribution validation notes already gave a TVD of 0.26, close to the 0.3 "investigate" rule of thumb. A real threshold needs to account for sample size, for example a bootstrap of TVD on held-out data at the same n.
+  - **Extraction on the synthetic note repeats the Phase 3 errors:** "daily" in `route`, the same osteoarthritis listed twice, and the past steroid injection missed. These are for prompt v2, measured on the dev notes.
+- **Next:**
+  - Install Docker Desktop, then run `docker compose up --build` with Ollama running on the host, and `curl localhost:8000/health`.
+  - Then Phase 6: model card and README.
 
 ## Phase N: <name> (YYYY-MM-DD)
 - Built:

@@ -27,3 +27,6 @@ dist/
 .vscode/
 .idea/
 mlflow.db
+
+# Local tool settings
+.claude/

@@ -1,0 +1,39 @@
+# docker compose up --build   ->  API on :8000 (/docs), UI on :8501
+# Needs trained models in ./models (make baseline, make train-transformer, make index).
+# The LLM runs on the host: Ollama at host.docker.internal, or Gemini via .env.
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      OLLAMA_HOST: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # needed on Linux; Docker Desktop has it already
+    volumes:
+      - ./models:/app/models:ro
+      - ./logs:/app/logs            # request log, read by scripts/monitor_report.py
+      - hf-cache:/hf-cache          # embedding model download, kept between restarts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+  ui:
+    build: .
+    command: ["streamlit", "run", "src/cna/ui/app.py", "--server.headless=true", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  hf-cache:

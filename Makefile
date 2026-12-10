@@ -1,7 +1,7 @@
 # One place for every command. Targets are added phase by phase (see PLAN.md).
 .PHONY: install lint format test test-live data baseline train-transformer compare-labels \
 	analyze mlflow-ui label-set validate-labels extract eval-extraction \
-	index ask eval-retrieval
+	index ask eval-retrieval api ui monitor
 
 LABELS ?= clean
 SPLIT ?= dev
@@ -49,6 +49,15 @@ ask:  ## Question answering with note-ID citations: make ask Q="..."
 
 eval-retrieval:  ## BM25 vs dense vs hybrid on 30 questions (ANSWERS=1 also scores LLM answers)
 	uv run python -m cna.retrieval.evaluate $(if $(ANSWERS),--answers)
+
+api:  ## FastAPI on http://127.0.0.1:8000 (Swagger UI at /docs)
+	uv run uvicorn cna.api.main:app --host 127.0.0.1 --port 8000
+
+ui:  ## Streamlit demo on http://127.0.0.1:8501 (needs `make api` running)
+	uv run streamlit run src/cna/ui/app.py --server.headless true --server.address 127.0.0.1 --server.port 8501
+
+monitor:  ## Summarize logs/requests.jsonl: latency, errors, drift, grounding
+	uv run python scripts/monitor_report.py
 
 lint:  ## Lint and check formatting
 	uv run ruff check .

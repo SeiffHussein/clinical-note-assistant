@@ -5,7 +5,9 @@ description = "Specialty classification, LLM extraction and retrieval Q&A over d
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "fastapi>=0.166.0",
     "google-genai>=3.8.0",
+    "httpx>=0.29.0",
     "kagglehub>=1.0.3",
     "matplotlib>=3.11.2",
     "mlflow>=3.18.1",
@@ -19,8 +21,10 @@ dependencies = [
     "rapidfuzz>=3.14.7",
     "scikit-learn>=1.10.0",
     "sentence-transformers>=6.3.0",
+    "streamlit>=1.68.0",
     "torch>=2.15.0",
     "transformers>=5.27.0",
+    "uvicorn>=0.56.0",
 ]
 
 [dependency-groups]
@@ -48,3 +52,13 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 testpaths = ["tests"]
 addopts = "-m 'not live'"
 markers = ["live: calls a real external API (skipped by default; run with -m live)"]
+
+# Docker (Linux) installs CPU-only torch: the default Linux wheels bundle ~3 GB of CUDA.
+# macOS keeps the normal wheels (with MPS support).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
