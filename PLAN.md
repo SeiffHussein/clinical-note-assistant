@@ -46,7 +46,7 @@ that covers bias, hallucination and privacy.
 ```
 clinical-note-assistant/
 ├── README.md               # what it is, results table, quickstart, architecture diagram
-├── PLAN.md  CLAUDE.md  PROGRESS.md
+├── PLAN.md  PROGRESS.md
 ├── MODEL_CARD.md           # Phase 6
 ├── pyproject.toml  uv.lock  Makefile
 ├── .env.example            # GEMINI_API_KEY=, GEMINI_MODEL=, LLM_PROVIDER=gemini

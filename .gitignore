@@ -30,3 +30,6 @@ mlflow.db
 
 # Local tool settings
 .claude/
+
+# Local assistant instructions (kept on this machine only)
+CLAUDE.md
