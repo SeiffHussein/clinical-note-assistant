@@ -5,7 +5,7 @@
 | 0 Setup | done | lint clean, 4/4 tests pass |
 | 1 Data | done | 2,327 unique notes; clean set 13 classes / 1,653 notes; 11 tests pass |
 | 2 Classic ML | done | Clean macro-F1: TF-IDF 0.884, DistilBERT 0.858; all-labels 0.620 / 0.545 |
-| 3 LLM extraction + eval | in progress | code + label kit done (34 tests); waiting for Gemini key and gold labels |
+| 3 LLM extraction + eval | in progress | Ollama qwen3:8b + Gemini working (37 tests + live); waiting for gold labels |
 | 4 Retrieval Q&A | not started | |
 | 5 API + Docker + UI | not started | |
 | 6 Model card + README | not started | |
@@ -134,9 +134,32 @@
   - **Raw LLM outputs (which contain quotes) go to git-ignored `data/processed/`. Only metrics go to `reports/`.**
   - **The cache makes evaluation reruns free and reproducible**, and keeps us under free-tier rate limits.
 - **Remaining:**
-  1. Add `GEMINI_API_KEY` to `.env`, then run `make test-live` and `make extract NOTE_ID=69`. Confirm the model name (`gemini-2.5-flash` by default).
-  2. Label the 10 dev notes, then `make eval-extraction SPLIT=dev` and iterate on the prompt (dev only).
-  3. Label the 40 test notes, then `make eval-extraction SPLIT=test` once with the final prompt.
+  1. Label the 10 dev notes, then run `make eval-extraction SPLIT=dev` to get the v1 baseline. Iterate on the prompt using dev notes only.
+  2. Label the 40 test notes, then run `make eval-extraction SPLIT=test` once with the final prompt.
+
+## Phase 3: LLM providers, part 2 (2026-12-10)
+- **Gemini findings:**
+  - The key works.
+  - `gemini-2.5-flash` returns 404 for new users.
+  - `gemini-3.7-flash` and `gemini-3.8-flash` returned 503 (overloaded).
+  - `gemini-3.6-flash` passes the live test and is now pinned as the Gemini default.
+  - **But the free tier allows only 20 requests per day per model** (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`), and today's quota was used up by the probes. `GeminiClient` now raises `QuotaExhaustedError` immediately when the server's retry delay is over 2 minutes, instead of retrying pointlessly.
+- **Added `OllamaClient`** (local `qwen3:8b`, already installed):
+  - constrained JSON output through `format=<schema>`
+  - `think=False`, temperature 0, seed 42
+  - `num_ctx=16384`, because Ollama's small default context window would silently cut off long notes
+  - `LLM_PROVIDER=ollama` is now the default in `.env` and `.env.example`.
+- **Verified:** 37 tests pass. The live test passes on Ollama (24 s) and passed earlier on Gemini 3.6.
+- **Sanity check on note 3003** (Nephrology follow-up, not in the gold set):
+  - Valid JSON on the first attempt, about 57 s, 19 items, grounding rate 0.95.
+  - **Errors seen, to tackle in prompt v2 after measuring v1 on the dev notes:**
+    - Frequency was put in the `route` field for all 12 medications.
+    - "Status post kidney transplant" was extracted as both a diagnosis and a procedure.
+    - One garbled name ("Hyperlip").
+    - "ESRD secondary to hypertension" was missed.
+  - **Grounding caught a fabricated quote.** The model merged two real sentences into "Status post cadaveric kidney transplant in February 2006.", which doesn't appear in the note.
+- **Decision:** use local Ollama for evaluation. It has no quota, note text stays on the machine (a good privacy story), and it demonstrates the provider swap with a real second backend. When the Gemini quota resets, the 10 dev notes (10 requests) fit within one day's free tier, so the two can be compared.
+- **Cost:** about 1 minute per note locally, so the full 50-note evaluation takes roughly 45 minutes per prompt version. The cache makes reruns instant.
 
 <!-- After each phase add a section:
 ## Phase N: <name> (YYYY-MM-DD)

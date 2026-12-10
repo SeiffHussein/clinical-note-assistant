@@ -9,7 +9,7 @@ that covers bias, hallucination and privacy.
 
 | Decision | Choice |
 |---|---|
-| LLM provider | Google Gemini by default, behind one `LLMClient` interface. A `FakeLLM` (no network) is the second implementation, used in tests and to show the provider can be swapped. |
+| LLM provider | Two real providers behind one `LLMClient` interface, selected with `LLM_PROVIDER`: **local Ollama `qwen3:8b`** (the default, used for evaluation) and Google Gemini (`gemini-3.6-flash`). A `FakeLLM` is used in tests. *(Updated in Phase 3: the Gemini free tier allows only 20 requests/day/model, which is too few for evaluation. Gemini remains available for a comparison on the 10 dev notes.)* |
 | Hardware | Apple Silicon with 16 GB+ RAM, so we fine-tune DistilBERT on the Mac GPU (PyTorch MPS backend). |
 | Classification target | Real specialties only. Drop document-type and setting labels (Surgery, Consult, Discharge Summary, SOAP/Progress Notes, Letters, Office Notes, ER Reports, IME-QME, Radiology). Keep classes with ≥ 40 notes, which gives 13 classes and 1,653 notes. *(Updated in Phase 1: deduplication left far fewer notes than expected, so ≥ 50 would have kept only 11 classes.)* This is the main task. Phase 2 also trains both models on **all ~40 labels** with class weights and measures the difference, so the decision is backed by evidence. |
 | Demo UI | A small Streamlit app that calls the API |
@@ -27,7 +27,7 @@ that covers bias, hallucination and privacy.
 | Baseline | scikit-learn TF-IDF + LogisticRegression | Strong, fast and interpretable (we can show the top words per class). |
 | Deep model | PyTorch + Hugging Face `transformers` (DistilBERT) | Small enough to fine-tune on MPS in under an hour. |
 | Experiment tracking | MLflow (local `mlruns/` store) | Logs params, metrics and artifacts for every run, and `mlflow ui` lets you compare runs. |
-| LLM SDK | `google-genai` | Google's current SDK. It can return output that matches a JSON schema we give it. |
+| LLM SDKs | `ollama`, `google-genai` | Both can force the output to match a JSON schema (constrained decoding). Ollama keeps note text on this machine. |
 | Schemas / config | Pydantic v2 + `pydantic-settings` | One library for request/response models, the extraction schema, and `.env` loading. |
 | Fuzzy matching | `rapidfuzz` | Matches extracted strings to gold labels and checks that evidence quotes appear in the note. |
 | Embeddings | `sentence-transformers` (`BAAI/bge-small-en-v1.5`, local) | Free, has no rate limits, and note text stays on the machine for retrieval. |

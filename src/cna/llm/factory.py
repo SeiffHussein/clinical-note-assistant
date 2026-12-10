@@ -17,8 +17,12 @@ def get_llm(settings: Settings | None = None, use_cache: bool = True) -> LLMClie
         client: LLMClient = GeminiClient(
             settings.gemini_api_key.get_secret_value(), settings.gemini_model
         )
+    elif provider == "ollama":
+        from cna.llm.ollama_client import OllamaClient
+
+        client = OllamaClient(settings.ollama_host, settings.ollama_model)
     else:
-        raise ValueError(f"Unknown LLM_PROVIDER {provider!r}. Supported: gemini")
+        raise ValueError(f"Unknown LLM_PROVIDER {provider!r}. Supported: gemini, ollama")
 
     if use_cache:
         client = CachedLLM(client, settings.data_dir / "cache" / "llm")

@@ -233,3 +233,30 @@ def test_gemini_client_fails_fast_when_daily_quota_is_exhausted(monkeypatch):
     with pytest.raises(QuotaExhaustedError, match="retry in ~19.5 h"):
         client.generate("p", "s")
     assert len(calls) == 1  # no pointless retries
+
+
+def test_factory_builds_ollama_client_without_network():
+    from cna.llm.ollama_client import OllamaClient
+
+    llm = get_llm(Settings(_env_file=None, llm_provider="ollama"), use_cache=False)
+    assert isinstance(llm, OllamaClient)
+    assert llm.model_name == "ollama/qwen3:8b"
+
+
+def test_ollama_client_sends_schema_and_returns_content(monkeypatch):
+    from types import SimpleNamespace
+
+    from cna.llm.ollama_client import OllamaClient
+
+    sent = {}
+
+    def fake_chat(**kwargs):
+        sent.update(kwargs)
+        return SimpleNamespace(message=SimpleNamespace(content='{"ok": true}'))
+
+    llm = OllamaClient("http://localhost:1", "test-model")
+    monkeypatch.setattr(llm.client, "chat", fake_chat)
+    assert llm.generate("prompt", "system", json_schema={"type": "object"}) == '{"ok": true}'
+    assert sent["format"] == {"type": "object"}
+    assert sent["messages"][0] == {"role": "system", "content": "system"}
+    assert sent["options"]["num_ctx"] >= 8192  # long notes must not be truncated

@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     # Pinned so eval numbers are reproducible. gemini-2.5-flash is closed to new users and
     # 3.7/3.8-flash returned 503 (overloaded) on 2026-12-10; override via GEMINI_MODEL.
     gemini_model: str = "gemini-3.6-flash"
+    # Local alternative (LLM_PROVIDER=ollama): no quota, data stays on this machine.
+    ollama_host: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen3:8b"
 
     # Folder layout (derived from project_root so tests can point it elsewhere)
     @property
