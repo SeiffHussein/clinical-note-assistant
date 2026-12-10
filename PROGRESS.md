@@ -9,7 +9,7 @@
 | 4 Retrieval Q&A | done | MRR@10: dense 0.843, hybrid 0.836, BM25 0.632; 122/122 citations valid; 3/3 unanswerable → not found |
 | 5 API + Docker + UI | done | API, monitoring, UI verified live and in Docker (76 tests); /classify p50 5 ms |
 | 6 Model card + README | done | fresh clone reproduces test macro-F1 0.884 exactly; every card number traced to reports/ |
-| 7 FHIR (stretch) | not started | |
+| 7 FHIR (stretch) | done | /extract?format=fhir returns a valid R4B Bundle; 86 tests |
 
 ## Phase 0: Setup (2026-12-10)
 - **Built:**
@@ -294,6 +294,41 @@
 - **Next:**
   - Label the 10 dev notes, measure prompt v1, and iterate to v2 on dev only. Then label the 40 test notes and do the final test evaluation. Then update MODEL_CARD.md §5.2 and the README extraction line.
   - Phase 7 (FHIR) is optional.
+
+## Phase 7: FHIR mapping (2026-12-11)
+- **Built:**
+  - **`src/cna/fhir/mapping.py`:** `NoteExtraction` → FHIR **R4B** `Bundle` (type `collection`), with a placeholder `Patient`, one `Condition` per diagnosis and one `MedicationStatement` per drug.
+    - The Bundle is built as plain dicts and then validated with `fhir.resources` 8.4 (`fhir.resources.R4B`).
+    - Codes are text only (no SNOMED or RxNorm).
+    - Each resource has its evidence quote as a `note` and a `meta.tag` (`urn:cna:grounding` = grounded / ungrounded / unchecked).
+    - The dose becomes a UCUM `doseQuantity` only for mg, g, mcg, mL and L; anything else stays text.
+  - **`POST /extract?format=fhir`** (other values → 422). Monitoring is unchanged.
+- **Verified:**
+  - 86 tests pass (10 new). They cover:
+    - R4B validation of the whole Bundle
+    - **every emitted code checked against its value set from the spec**
+    - the status mapping
+    - subjects pointing to the Patient in the Bundle, with unique fullUrls
+    - no invented codings
+    - dosage and UCUM
+    - grounding tags
+    - the empty-extraction case
+    - the validator rejecting a missing subject
+    - the API returning FHIR
+  - **Live** (`make api` + qwen3:8b, a synthetic cath note): 200 in 33 s; the Bundle of 6 entries validated independently.
+- **Findings:**
+  - **R5 vs R4.** fhir.resources 8.x defaults to R5, where `MedicationStatement` was redesigned. There is no separate R4 package, so I pinned R4B, which has the same structure as R4 for these two resources.
+  - **fhir.resources doesn't check code bindings.** It accepted `MedicationStatement.status = "bogus"` and `Bundle.type = "nonsense"`. It does reject missing required fields, unknown fields and wrong types, including inside Bundle entries. That's why the tests check the codes against the spec.
+  - **Errors become structured assertions.** The live Bundle stated **type 2 diabetes as `inactive`**: the model had labelled it *history*, and the mapping did what it was told. The grounding tag can't catch this because the quote is real. Also seen: "81 mg daily daily" (the frequency-in-route error) and missed diagnoses (chest pain, past appendicitis). Recorded in MODEL_CARD §5.4: FHIR output must be treated as unverified drafts.
+- **Decisions:**
+  - `history` maps to `inactive`, not `resolved`, because our guidelines define history as "past or resolved".
+  - `MedicationStatement.status` is `unknown`, because the schema has no medication status.
+  - I didn't remove the duplicate "daily daily" in the mapping, because that would hide an extraction error.
+- **Not done:**
+  - Mapping procedures and follow-up.
+  - The official HL7 validator (it needs Java plus downloading the validator jar).
+  - Adding a medication status field to the schema; it would need new labels.
+- **Next:** extraction labelling (10 dev notes → prompt v2 → 40 test notes), then fill in MODEL_CARD §5.2.
 
 ## Phase N: <name> (YYYY-MM-DD)
 - Built:

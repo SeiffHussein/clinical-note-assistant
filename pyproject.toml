@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.166.0",
+    "fhir-resources>=8.4.0",
     "google-genai>=3.8.0",
     "httpx>=0.29.0",
     "kagglehub>=1.0.3",

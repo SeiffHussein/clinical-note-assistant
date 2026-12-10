@@ -5,7 +5,8 @@ Classic ML and GenAI on de-identified clinical notes ([MTSamples](https://www.mt
 - **Specialty classification:** TF-IDF + logistic regression vs fine-tuned DistilBERT, with confidence intervals and error analysis.
 - **Structured extraction:** an LLM returns diagnoses, medications, procedures and follow-up into a Pydantic schema. **Every item must quote its evidence**, and the code checks that the quote is really in the note.
 - **Retrieval Q&A:** hybrid BM25 + embedding search. Answers cite `[note:ID]`, and **citations outside the retrieved set are removed in code**.
-- **Engineering:** FastAPI, Streamlit, Docker, MLflow, privacy-safe request logs, 76 tests that never touch the network.
+- **Engineering:** FastAPI, Streamlit, Docker, MLflow, privacy-safe request logs, 86 tests that never touch the network.
+- **Interoperability:** `?format=fhir` exports the extraction as a FHIR R4B Bundle, validated with `fhir.resources`.
 - **Responsible AI:** a [model card](MODEL_CARD.md) covering intended use, gaps by specialty, where hallucinations can still get through, and privacy.
 
 > Research demo, **not for clinical use**. See [MODEL_CARD.md](MODEL_CARD.md).
@@ -68,7 +69,7 @@ Needs macOS or Linux, [uv](https://docs.astral.sh/uv/), and about 3 GB of disk s
 ```bash
 git clone <repo-url> && cd <repo-folder>
 uv sync                       # Python 3.12 + dependencies from uv.lock
-make test                     # 76 tests, no network (1 is skipped until `make data`)
+make test                     # 86 tests, no network (1 is skipped until `make data`)
 make data                     # download MTSamples from Kaggle, clean, split
 make baseline                 # TF-IDF + LR: prints test macro-F1 (~1 min)
 ```
@@ -118,6 +119,7 @@ curl -s localhost:8000/classify -H 'Content-Type: application/json' \
 | `GET /health` | which models loaded, versions, and anything missing |
 | `POST /classify` | specialty + top 3 probabilities (`baseline` or `distilbert`) |
 | `POST /extract` | diagnoses, medications, procedures, follow-up; each with an evidence quote and `grounded` flag |
+| `POST /extract?format=fhir` | the same extraction as a FHIR R4B `Bundle` of `Condition` + `MedicationStatement` resources (text only, no invented codes) |
 | `POST /ask` | answer with `[note:ID]` citations, the sources, and any citations that were removed |
 
 Then run `make monitor`. It summarises the request log: latency p50/p95, error rate, drift of predicted specialties vs training, grounding rate and not-found rate. The log never contains note text.
@@ -148,6 +150,7 @@ src/cna/
   extract/             schema, prompts, extractor + grounding, gold labels, evaluation
   retrieval/           chunking, BM25 + dense index + RRF, cited answers, evaluation
   api/                 FastAPI app + request monitoring
+  fhir/                extraction -> FHIR R4B Bundle (Condition, MedicationStatement)
   ui/                  Streamlit app (talks to the API over HTTP)
 scripts/               label set, label validation, monitoring report
 reports/               metrics, per-class tables, confusion matrices, analyses (committed)
@@ -174,7 +177,7 @@ The full reasoning, including what went wrong and what I changed, is in [PROGRES
 3. **Check claims, not just IDs:** verify that each cited note actually supports its sentence, using an entailment check or a second LLM pass.
 4. **Test on local data:** Gulf/UAE notes, Arabic and mixed-language text, local drug names. This is the biggest unknown for real use.
 5. **Production hardening:** authentication, rate limiting, audit logs, a sample-size-aware drift threshold, and a smaller runtime image without the training dependencies.
-6. **FHIR export** (stretch): map extracted items to `Condition` and `MedicationStatement` resources.
+6. **More FHIR:** map procedures (`Procedure` / `ServiceRequest`) and follow-up, add SNOMED CT / RxNorm codes through a terminology service, and run the official HL7 validator, which also checks code bindings.
 
 ## Data and licence
 

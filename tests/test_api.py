@@ -215,3 +215,18 @@ def test_summarize(tmp_path):
 
 def test_summarize_empty_log(tmp_path):
     assert summarize(read_log(tmp_path / "missing.jsonl")) == {"requests": 0}
+
+
+def test_extract_as_fhir_bundle(tmp_path):
+    from cna.fhir.mapping import validate
+
+    with make_client(tmp_path, llm=FakeLLM(GOOD_EXTRACTION)) as client:
+        response = client.post("/extract?format=fhir", json={"text": NOTE})
+        bad = client.post("/extract?format=hl7", json={"text": NOTE})
+    assert response.status_code == 200
+    bundle = response.json()
+    validate(bundle)
+    kinds = [e["resource"]["resourceType"] for e in bundle["entry"]]
+    assert kinds == ["Patient", "Condition", "MedicationStatement"]
+    assert bad.status_code == 422
+    assert log_lines(tmp_path)[0]["grounding_rate"] == pytest.approx(2 / 3)  # still monitored

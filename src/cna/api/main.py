@@ -28,6 +28,7 @@ from cna.api.monitoring import log_request
 from cna.config import Settings, get_settings
 from cna.extract.extractor import ExtractionResult, extract
 from cna.extract.prompts import PROMPT_VERSION as EXTRACT_PROMPT_VERSION
+from cna.fhir.mapping import to_bundle
 from cna.retrieval.rag import PROMPT_VERSION as RAG_PROMPT_VERSION
 from cna.retrieval.rag import answer_question
 
@@ -195,8 +196,11 @@ def create_app(
             model=s.versions[body.model],
         )
 
-    @app.post("/extract")
-    def extract_fields(body: ExtractRequest, request: Request) -> ExtractionResult:
+    @app.post("/extract", response_model=None)
+    def extract_fields(
+        body: ExtractRequest, request: Request, format: Literal["json", "fhir"] = "json"
+    ) -> ExtractionResult | dict:
+        """`?format=fhir` returns a FHIR R4B Bundle (Condition + MedicationStatement)."""
         s = services(request)
         if s.llm is None:
             raise HTTPException(503, f"No LLM configured: {s.problems.get('llm')}")
@@ -218,6 +222,8 @@ def create_app(
         }
         if result.extraction is None:
             raise HTTPException(502, "The LLM did not return valid structured output.")
+        if format == "fhir":
+            return to_bundle(result.extraction)
         return result
 
     @app.post("/ask")

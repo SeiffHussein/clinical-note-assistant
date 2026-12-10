@@ -118,6 +118,22 @@ These come from manual checks on one non-gold MTSamples note and two synthetic n
 - **Wording:** a garbled name ("Hyperlip" for hyperlipidemia).
 - **Stitched quotes:** two real sentences are merged into one "quote". The grounding check flagged it as not in the note.
 
+### 5.4 FHIR export (`/extract?format=fhir`)
+- **What it produces:** diagnoses become `Condition` resources and medications become `MedicationStatement` resources, collected in an R4B `collection` Bundle with a placeholder Patient.
+- **No terminology codes.** Diagnoses and drugs are text only; SNOMED CT and RxNorm codes would need a terminology service. Each resource carries its evidence quote as a note and a `grounded` / `ungrounded` tag.
+- **Status mapping:**
+
+  | Extracted status | FHIR `Condition` |
+  |---|---|
+  | current | `active` / `confirmed` |
+  | suspected | `active` / `provisional` |
+  | history | `inactive` / `confirmed` |
+
+  `MedicationStatement.status` is always `unknown`, because the schema doesn't record whether a drug is being taken, started or stopped.
+- **Main risk: extraction errors become official-looking structured data.** In a live check, the model labelled "type 2 diabetes" as *history*, so the Bundle asserted it was `inactive`. The quote was real, so the grounding tag said `grounded`. Wrong statuses and missed items pass through unflagged.
+- **Rule:** exported resources should be treated as **unverified drafts**, for example written with `verificationStatus` reviewed by a clinician, and never written straight into a patient record.
+- **Validation limits:** `fhir.resources` checks structure, types and required fields, but **not code bindings**. It accepted an invalid status. The emitted codes are constants checked against the spec's value sets in tests. The official HL7 validator was not run.
+
 ## 6. Retrieval Q&A performance
 
 **Corpus:** all 2,327 notes, split into 250-word chunks with a 50-word overlap.
