@@ -29,7 +29,9 @@ class Settings(BaseSettings):
     # LLM provider (Phase 3+). SecretStr keeps the key out of logs and reprs.
     llm_provider: str = "gemini"
     gemini_api_key: SecretStr | None = None
-    gemini_model: str = "gemini-2.5-flash"
+    # Pinned so eval numbers are reproducible. gemini-2.5-flash is closed to new users and
+    # 3.7/3.8-flash returned 503 (overloaded) on 2026-12-10; override via GEMINI_MODEL.
+    gemini_model: str = "gemini-3.6-flash"
 
     # Folder layout (derived from project_root so tests can point it elsewhere)
     @property

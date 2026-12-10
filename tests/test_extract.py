@@ -214,3 +214,22 @@ def test_gemini_extracts_a_short_note():
     names = [d.name.lower() for d in result.extraction.diagnoses]
     assert any("hypertension" in n for n in names)
     assert result.grounding_rate is not None and result.grounding_rate >= 0.75
+
+
+def test_gemini_client_fails_fast_when_daily_quota_is_exhausted(monkeypatch):
+    from google.genai import errors
+
+    from cna.llm.gemini import GeminiClient, QuotaExhaustedError
+
+    calls = []
+
+    def fake_generate_content(**kwargs):
+        calls.append(kwargs)
+        body = {"error": {"code": 429, "message": "quota", "details": [{"retryDelay": "70319s"}]}}
+        raise errors.ClientError(429, body)
+
+    client = GeminiClient(api_key="test-not-a-real-key", model_name="gemini-test")
+    monkeypatch.setattr(client.client.models, "generate_content", fake_generate_content)
+    with pytest.raises(QuotaExhaustedError, match="retry in ~19.5 h"):
+        client.generate("p", "s")
+    assert len(calls) == 1  # no pointless retries

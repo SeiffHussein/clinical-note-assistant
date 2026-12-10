@@ -6,6 +6,20 @@ from google import genai
 from google.genai import errors, types
 
 MAX_ATTEMPTS = 5
+MAX_WAIT_SECONDS = 120  # if the API asks us to wait longer than this, give up immediately
+
+
+class QuotaExhaustedError(RuntimeError):
+    """The API says to come back much later (e.g. the free tier's daily request cap)."""
+
+
+def retry_delay_seconds(exc: errors.APIError) -> float | None:
+    """The server's suggested wait from a 429 response ('retryDelay': '70319s'), if any."""
+    details = (exc.details or {}).get("error", {}).get("details", [])
+    for detail in details:
+        if isinstance(detail, dict) and "retryDelay" in detail:
+            return float(str(detail["retryDelay"]).rstrip("s"))
+    return None
 
 
 class GeminiClient:
@@ -27,11 +41,17 @@ class GeminiClient:
                 )
                 return response.text or ""
             except errors.APIError as exc:
-                # 429 = rate limit (common on the free tier), 5xx = temporary server error.
+                # 429 = rate limit / quota, 5xx = temporary server error (e.g. 503 overloaded).
+                server_wait = retry_delay_seconds(exc) if exc.code == 429 else None
+                if server_wait is not None and server_wait > MAX_WAIT_SECONDS:
+                    raise QuotaExhaustedError(
+                        f"Gemini quota exhausted for {self.model_name}; the API says retry in "
+                        f"~{server_wait / 3600:.1f} h. Free tier = 20 requests/day/model."
+                    ) from exc
                 retryable = exc.code == 429 or exc.code >= 500
                 if not retryable or attempt == MAX_ATTEMPTS:
                     raise
-                wait = 2**attempt * 5  # 10s, 20s, 40s, 80s
+                wait = server_wait or 2**attempt * 5  # server's hint, else 10s, 20s, 40s, 80s
                 print(f"Gemini error {exc.code}, retrying in {wait}s ({attempt}/{MAX_ATTEMPTS})")
                 time.sleep(wait)
         raise RuntimeError("unreachable")
