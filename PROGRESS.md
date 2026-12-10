@@ -6,7 +6,7 @@
 | 1 Data | done | 2,327 unique notes; clean set 13 classes / 1,653 notes; 11 tests pass |
 | 2 Classic ML | done | Clean macro-F1: TF-IDF 0.884, DistilBERT 0.858; all-labels 0.620 / 0.545 |
 | 3 LLM extraction + eval | in progress | Ollama qwen3:8b + Gemini working (37 tests + live); waiting for gold labels |
-| 4 Retrieval Q&A | not started | |
+| 4 Retrieval Q&A | done | MRR@10: dense 0.843, hybrid 0.836, BM25 0.632; 122/122 citations valid; 3/3 unanswerable → not found |
 | 5 API + Docker + UI | not started | |
 | 6 Model card + README | not started | |
 | 7 FHIR (stretch) | not started | |
@@ -162,6 +162,53 @@
 - **Cost:** about 1 minute per note locally, so the full 50-note evaluation takes roughly 45 minutes per prompt version. The cache makes reruns instant.
 
 <!-- After each phase add a section:
+## Phase 4: Retrieval Q&A (2026-12-10)
+- **Built** (`src/cna/retrieval/`):
+  - `chunk.py`: 250-word chunks with a 50-word overlap. Each chunk keeps its `note_id` and specialty. The title is left out of the chunk text because the eval's relevance labels come from titles, so including it would leak the answer.
+  - `index.py`: BM25 (`rank-bm25`, stop words removed) plus dense embeddings (`BAAI/bge-small-en-v1.5`, local, unit-length vectors, bge query prefix), combined with reciprocal rank fusion (k=60). Search returns one chunk per note, so a long note can't fill every slot. Only `chunks.parquet` and `embeddings.npy` are saved; BM25 is rebuilt at load time, so nothing is pickled.
+  - `rag.py`: the top 5 notes' chunks are tagged `[note:ID]`, and the citations in the reply are checked in code:
+    - Citations to notes that weren't retrieved are removed and reported.
+    - No valid citation means no answer.
+    - A reply that starts or ends with `NOT_FOUND` becomes "Not found in the notes."
+  - `evaluate.py` and `data/labels/retrieval_questions.yaml`:
+    - 15 questions using the clinical term, 15 plain-language paraphrases and 3 unanswerable ones (no note mentions COVID, CAR-T or semaglutide).
+    - A note is relevant when its MTSamples title matches the question's pattern.
+    - The questions were written before the first run and not changed afterwards.
+  - Make targets: `make index`, `make ask Q=...`, `make eval-retrieval [ANSWERS=1]`. Results are logged to the MLflow experiment `retrieval`.
+- **Verified:**
+  - 59 tests pass (22 new: chunking, RRF, search with a fake embedder, citation rules, metrics).
+  - Index: 2,327 notes → 5,977 chunks, embedded in 86 s on MPS.
+  - `make ask Q="Which notes describe a laparoscopic cholecystectomy?"` returns 5 cited notes.
+  - Retrieval on 30 questions (top 5 notes):
+
+    | Questions | Method | hit@5 | recall@5 | precision@5 | MRR@10 |
+    |---|---|---|---|---|---|
+    | all | BM25 | 0.867 | 0.520 | 0.507 | 0.632 |
+    | all | dense | 0.967 | 0.751 | 0.733 | **0.843** |
+    | all | hybrid | 0.967 | 0.724 | 0.707 | 0.836 |
+    | term | BM25 / dense / hybrid | 1.0 / 1.0 / 1.0 | 0.653 / 0.907 / 0.853 | | 0.758 / 0.967 / 0.933 |
+    | paraphrase | BM25 / dense / hybrid | 0.733 / 0.933 / 0.933 | 0.387 / 0.596 / 0.596 | | 0.506 / 0.719 / **0.739** |
+
+  - Answers (hybrid retrieval, qwen3:8b, 33 questions):
+    - 122/122 citations valid.
+    - 28/30 answerable questions answered; 27/30 cite at least one title-relevant note.
+    - 3/3 unanswerable questions → "Not found in the notes".
+- **Findings:**
+  - **Dense beat BM25 even on clinical-term questions,** which I didn't expect. There are two reasons:
+    1. Question boilerplate pollutes BM25. "Which notes describe an esophagogastroduodenoscopy?" ranks psych consults highly because they contain the word "notes".
+    2. BM25 finds notes that mention a procedure in passing, such as a discharge summary after a lap chole. These are often genuinely relevant, but they don't count because their titles don't name the procedure. So precision here is a lower bound.
+  - **Hybrid and dense are tied on this set.** Dense is slightly better on term questions; hybrid is slightly better on paraphrases. With 30 questions the difference is noise.
+  - **q19 ("surgical removal of the womb")** failed under all three methods: no hysterectomy note made the top 5. This is a real miss and an example of the vocabulary gap.
+  - **The "not found" rule was set on the evaluation questions.** The first version only checked whether the reply started with `NOT_FOUND`, so q19 counted as answered when qwen3 explained first and then ended with `NOT_FOUND`. Checking for `NOT_FOUND` anywhere was too strict: qwen3 also writes "NOT_FOUND for note:958" inside good answers. I settled on checking the start or the end, after reading these replies, so the answer metrics above are slightly optimistic.
+- **Decisions:**
+  - **Hybrid stays the default.** It ties dense here, and keyword matching protects exact strings (drug names, doses), which this question set doesn't test. That's a known gap.
+  - **All notes are indexed,** including the classifier's test split. Retrieval trains nothing, so there is no leakage.
+  - **Model answers stay git-ignored** in `data/processed/`, because they can quote notes. Only metrics are committed.
+- **Known issues / next:**
+  - Strip question boilerplate ("which notes", "find", "patients") from BM25 queries, and add drug-name and abbreviation questions. These should be a new, separately reported question set, so the current one isn't tuned on.
+  - A note that the model mentions as *not* matching ("NOT_FOUND for note:958") is still parsed as a citation.
+  - Next step: Phase 5 (FastAPI, Streamlit, Docker, monitoring). Docker isn't installed yet. Phase 3 is still waiting on the 10 dev-note labels.
+
 ## Phase N: <name> (YYYY-MM-DD)
 - Built:
 - Verified: (commands run + key output)

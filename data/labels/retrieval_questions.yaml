@@ -1,0 +1,50 @@
+# Retrieval evaluation questions (Phase 4). Written before the first retrieval run and
+# not changed after seeing results.
+#
+# A note counts as relevant when its MTSamples title (sample_name) matches `relevant`
+# (a case-insensitive regex). Titles are written by the source site, not by us, so
+# relevance is not decided by looking at what the retrievers return.
+# Limitation: a note can discuss a topic without its title saying so. Those notes count
+# as "not relevant", so precision is a lower bound.
+#
+# style:
+#   term        - uses the clinical term that appears in the notes (favours keyword search)
+#   paraphrase  - plain-language wording with little word overlap (favours embeddings)
+#   unanswerable - nothing in the corpus answers it; used to test "Not found in the notes"
+questions:
+  # --- clinical terms ---
+  - {id: q01, style: term, question: "Which notes describe a laparoscopic cholecystectomy?", relevant: "laparoscopic.*cholecystectomy|cholecystectomy.*laparoscop"}
+  - {id: q02, style: term, question: "Find notes about phacoemulsification of a cataract.", relevant: "phacoemulsification|cataract"}
+  - {id: q03, style: term, question: "Which patients had a carpal tunnel release?", relevant: "carpal tunnel"}
+  - {id: q04, style: term, question: "Which notes describe an esophagogastroduodenoscopy?", relevant: "esophagogastroduodenoscopy|\\begd\\b"}
+  - {id: q05, style: term, question: "Which notes report a left heart catheterization with coronary angiography?", relevant: "cardiac cath|heart cath|catheterization"}
+  - {id: q06, style: term, question: "Which notes describe an epidural steroid injection?", relevant: "epidural steroid|epidural injection"}
+  - {id: q07, style: term, question: "Find notes about tonsillectomy and adenoidectomy.", relevant: "tonsillectomy|adenoidectomy"}
+  - {id: q08, style: term, question: "Which notes describe a bunionectomy?", relevant: "bunion"}
+  - {id: q09, style: term, question: "Which notes describe permanent pacemaker insertion?", relevant: "pacemaker"}
+  - {id: q10, style: term, question: "Find transesophageal echocardiogram reports.", relevant: "transesophageal|\\btee\\b"}
+  - {id: q11, style: term, question: "Which notes describe a flexible bronchoscopy?", relevant: "bronchoscopy"}
+  - {id: q12, style: term, question: "Which patients have mesothelioma?", relevant: "mesothelioma"}
+  - {id: q13, style: term, question: "Which notes describe an inguinal herniorrhaphy?", relevant: "inguinal"}
+  - {id: q14, style: term, question: "Which notes describe a carotid endarterectomy?", relevant: "carotid endarterectomy"}
+  - {id: q15, style: term, question: "Which notes describe a craniotomy?", relevant: "craniotomy"}
+  # --- plain-language paraphrases ---
+  - {id: q16, style: paraphrase, question: "Which patients had their gallbladder taken out through small keyhole incisions?", relevant: "laparoscopic.*cholecystectomy|cholecystectomy.*laparoscop"}
+  - {id: q17, style: paraphrase, question: "Who had a camera passed down the throat to look at the stomach and duodenum?", relevant: "esophagogastroduodenoscopy|\\begd\\b"}
+  - {id: q18, style: paraphrase, question: "Who had surgery to take out an inflamed appendix?", relevant: "appendectomy"}
+  - {id: q19, style: paraphrase, question: "Which notes describe surgical removal of the womb?", relevant: "hysterectomy"}
+  - {id: q20, style: paraphrase, question: "Which women had their baby delivered through an incision in the abdomen?", relevant: "cesarean|c-section|c section"}
+  - {id: q21, style: paraphrase, question: "Who had a scope examination of the large bowel to look for polyps?", relevant: "colonoscopy"}
+  - {id: q22, style: paraphrase, question: "Patients with numbness and tingling in the fingers from a squeezed nerve at the wrist who needed an operation", relevant: "carpal tunnel"}
+  - {id: q23, style: paraphrase, question: "Which notes report an ultrasound scan of the heart's chambers and valves?", relevant: "echocardiogram|\\becho\\b|transesophageal"}
+  - {id: q24, style: paraphrase, question: "Who had a worn-out knee or hip joint replaced with an artificial one?", relevant: "arthroplasty|knee replacement|hip replacement"}
+  - {id: q25, style: paraphrase, question: "Which patients received a donor kidney after their own kidneys failed?", relevant: "kidney transplant|renal transplant"}
+  - {id: q26, style: paraphrase, question: "Which notes describe opening the skull to operate on the brain?", relevant: "craniotomy"}
+  - {id: q27, style: paraphrase, question: "Who walked on a treadmill while their heart was monitored to check for blocked arteries?", relevant: "stress test|treadmill|stress echo"}
+  - {id: q28, style: paraphrase, question: "Which boys had surgery to bring an undescended testicle down into the scrotum?", relevant: "orchiopexy"}
+  - {id: q29, style: paraphrase, question: "Who had cosmetic surgery on droopy eyelids?", relevant: "blepharoplasty"}
+  - {id: q30, style: paraphrase, question: "Which patients stopped breathing repeatedly during sleep?", relevant: "sleep|apnea|polysomno"}
+  # --- not answerable from this corpus (checked: no note mentions these terms) ---
+  - {id: q31, style: unanswerable, question: "Which patients were treated for COVID-19?", relevant: null}
+  - {id: q32, style: unanswerable, question: "Which patients received CAR-T cell therapy?", relevant: null}
+  - {id: q33, style: unanswerable, question: "Which patients were prescribed semaglutide (Ozempic) for weight loss?", relevant: null}

@@ -1,6 +1,7 @@
 # One place for every command. Targets are added phase by phase (see PLAN.md).
 .PHONY: install lint format test test-live data baseline train-transformer compare-labels \
-	analyze mlflow-ui label-set validate-labels extract eval-extraction
+	analyze mlflow-ui label-set validate-labels extract eval-extraction \
+	index ask eval-retrieval
 
 LABELS ?= clean
 SPLIT ?= dev
@@ -39,6 +40,15 @@ extract:  ## LLM extraction for one note: make extract NOTE_ID=69
 
 eval-extraction:  ## Score extraction vs gold labels (SPLIT=dev|test)
 	uv run python -m cna.extract.evaluate --split $(SPLIT)
+
+index:  ## Chunk all notes and build the BM25 + dense index in models/index/
+	uv run python -m cna.retrieval.index
+
+ask:  ## Question answering with note-ID citations: make ask Q="..."
+	uv run python -m cna.retrieval.rag --q "$(Q)"
+
+eval-retrieval:  ## BM25 vs dense vs hybrid on 30 questions (ANSWERS=1 also scores LLM answers)
+	uv run python -m cna.retrieval.evaluate $(if $(ANSWERS),--answers)
 
 lint:  ## Lint and check formatting
 	uv run ruff check .

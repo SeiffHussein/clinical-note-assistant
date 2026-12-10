@@ -1,0 +1,8 @@
+{
+  "citation_validity": 1.0,
+  "total_citations": 122,
+  "answered_rate": 0.9333333333333333,
+  "supported_rate": 0.9,
+  "correct_abstention": 1.0,
+  "model": "ollama/qwen3:8b"
+}

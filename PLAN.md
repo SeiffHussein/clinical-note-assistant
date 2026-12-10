@@ -174,7 +174,7 @@ Time estimates assume about 6 focused hours a day. Phases 0–6 come to about 7 
   - the answer must cite note IDs
   - **reject citations that weren't in the retrieved set**
   - say "not found in the notes" when the evidence is weak
-- `make eval-retrieval` runs on about 30 questions with known source notes. It reports recall@5 and MRR for BM25, dense and hybrid, plus the citation-validity rate of the answers.
+- `make eval-retrieval` runs on 30 questions (15 using the clinical term, 15 plain-language paraphrases) plus 3 unanswerable ones, in `data/labels/retrieval_questions.yaml`. A note is relevant when its MTSamples title matches the question's pattern. It reports hit@5, recall@5, precision@5 and MRR@10 for BM25, dense and hybrid, overall and per question style. `ANSWERS=1` also scores the LLM answers: citation validity, answers citing a relevant note, and correct "not found" on the unanswerable questions.
 
 **Verify:** `make ask Q="Which notes describe a laparoscopic cholecystectomy?"` prints an answer with note-ID citations, and the eval prints a comparison table. Tests cover chunking, RRF and citation validation.
 

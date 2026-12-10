@@ -36,6 +36,9 @@ class Settings(BaseSettings):
     ollama_host: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen3:8b"
 
+    # Retrieval (Phase 4): small local embedding model, so note text never leaves the machine.
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+
     # Folder layout (derived from project_root so tests can point it elsewhere)
     @property
     def data_dir(self) -> Path:
