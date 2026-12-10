@@ -7,7 +7,7 @@
 | 2 Classic ML | done | Clean macro-F1: TF-IDF 0.884, DistilBERT 0.858; all-labels 0.620 / 0.545 |
 | 3 LLM extraction + eval | in progress | Ollama qwen3:8b + Gemini working (37 tests + live); waiting for gold labels |
 | 4 Retrieval Q&A | done | MRR@10: dense 0.843, hybrid 0.836, BM25 0.632; 122/122 citations valid; 3/3 unanswerable → not found |
-| 5 API + Docker + UI | in progress | API, monitoring and UI verified live (76 tests); Docker files written, not built (Docker not installed) |
+| 5 API + Docker + UI | done | API, monitoring, UI verified live and in Docker (76 tests); /classify p50 5 ms |
 | 6 Model card + README | not started | |
 | 7 FHIR (stretch) | not started | |
 
@@ -249,6 +249,29 @@
 - **Next:**
   - Install Docker Desktop, then run `docker compose up --build` with Ollama running on the host, and `curl localhost:8000/health`.
   - Then Phase 6: model card and README.
+
+## Phase 5: Docker verification, part 2 (2026-12-11)
+- **Built:** the compose project is now named `clinical-note-assistant`, and the API and UI share one image (`clinical-note-assistant:latest`) instead of building it twice.
+- **Verified:** Docker Desktop 29.10.1 (Linux arm64 VM, 10 CPUs, 8.3 GB).
+  - `docker compose build`: 137 s. It installed `torch==2.15.0+cpu`, a 163 MB wheel instead of the CUDA build.
+  - `docker compose up -d`: the API was healthy after 35 s. This included downloading bge-small into the `hf-cache` volume; later starts reuse it. `/health` lists all 4 services with no problems.
+  - `curl` against the container:
+
+    | Call | Result |
+    |---|---|
+    | `/classify` baseline | Cardiovascular 0.90 in 0.03 s |
+    | `/classify` DistilBERT | Cardiovascular 0.98 in 0.45 s (CPU in Docker, no MPS) |
+    | empty text | 422 |
+    | `/extract` (synthetic cath note) | 7 items, grounding 1.0, 43 s; Ollama on the host reached via `host.docker.internal` |
+    | `/ask` "tonsillectomy and adenoidectomy" | 5 valid citations, 21 s |
+
+  - The UI container reached the API by its service name (`http://api:8000`), and Classify worked in a browser.
+  - The container wrote `logs/requests.jsonl` to the mounted folder, and `make monitor` read it on the host. The log had no note words in it.
+- **Findings:**
+  - The `.venv` is 2.0 GB, and torch alone is 690 MB. Docker Desktop reports the image as 4.98 GB because that figure counts compressed layers as well as unpacked ones. Training-only packages (MLflow, matplotlib) are still in the runtime image; a separate dependency group could remove them.
+  - Extraction again put "daily" in `route`, left out the timeframe, and missed the LAD stenosis diagnosis. This adds to the evidence for prompt v2.
+  - Docker Desktop doesn't add `docker` to the shell PATH until its CLI tools are installed (Settings → Advanced). Until then it lives at `/Applications/Docker.app/Contents/Resources/bin/docker`.
+- **Next:** Phase 6, the model card and README. Phase 3 scoring is still waiting on the 10 dev-note labels.
 
 ## Phase N: <name> (YYYY-MM-DD)
 - Built:
